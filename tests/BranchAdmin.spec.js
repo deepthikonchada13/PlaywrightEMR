@@ -15,7 +15,7 @@ const {
 test.describe('Hospital Admin Branch creation', () => {
   test.beforeEach(async ({ page }) => {
     const poManager = new POManagers(page);
-    await page.goto('https://emr.whitecoats.com/');
+    await page.goto('https://sunshine.practiceplusservices.com/');
     await poManager.BranchLoginPage().validLogin();
     
 });
@@ -284,7 +284,7 @@ test('Create Schedule - valid data @schedule', async ({ page }) => {
     const branchPortalPage = poManager.BranchPortalPage();
     const data = generateBranchScheduleData();
     await branchPortalPage.createSchedule({
-        doctorName: 'Bhaskar A AinalaaID: NE-DOC-',
+        doctorName: 'Bhaskar A Ainala K',
         room: data.room, startTime: data.startTime, endTime: data.endTime,
         slotDuration: data.slotDuration, maxPatients: data.maxPatients,
     });
@@ -295,7 +295,7 @@ test('Create Schedule - end time before start time (date validation) @schedule',
     const branchPortalPage = poManager.BranchPortalPage();
     const data = generateBranchScheduleData();
     await branchPortalPage.createSchedule({
-        doctorName: 'Bhaskar A AinalaaID: NE-DOC-',
+        doctorName: 'Bhaskar A Ainala K',
         room: data.room, startTime: '20:00', endTime: '08:00',
         slotDuration: data.slotDuration, maxPatients: data.maxPatients,
     });
@@ -306,7 +306,7 @@ test('Create Schedule - same start and end time (boundary) @schedule', async ({ 
     const branchPortalPage = poManager.BranchPortalPage();
     const data = generateBranchScheduleData();
     await branchPortalPage.createSchedule({
-        doctorName: 'Bhaskar A AinalaaID: NE-DOC-',
+        doctorName: 'Bhaskar A Ainala K',
         room: data.room, startTime: '10:00', endTime: '10:00',
         slotDuration: data.slotDuration, maxPatients: data.maxPatients,
     });
@@ -317,18 +317,18 @@ test('Create Schedule - max patients as zero (boundary) @schedule', async ({ pag
     const branchPortalPage = poManager.BranchPortalPage();
     const data = generateBranchScheduleData();
     await branchPortalPage.createSchedule({
-        doctorName: 'Bhaskar A AinalaaID: NE-DOC-',
+        doctorName: 'Bhaskar A Ainala K',
         room: data.room, startTime: data.startTime, endTime: data.endTime,
         slotDuration: data.slotDuration, maxPatients: '0',
     });
-});
+})
 
 test('Create Schedule - room with special characters @schedule', async ({ page }) => {
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
     const data = generateBranchScheduleData();
     await branchPortalPage.createSchedule({
-        doctorName: 'Bhaskar A AinalaaID: NE-DOC-',
+        doctorName: 'Bhaskar A Ainala K',
         room: '@#Room!', startTime: data.startTime, endTime: data.endTime,
         slotDuration: data.slotDuration, maxPatients: data.maxPatients,
     });
@@ -337,19 +337,19 @@ test('Create Schedule - room with special characters @schedule', async ({ page }
 test('Filter Schedules - valid search @schedule', async ({ page }) => {
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
-    await branchPortalPage.filterSchedules({ searchText: 'bhas', doctor: 'Bhaskar A Ainalaa', day: 'Tuesday' });
+    await branchPortalPage.filterSchedules({ searchText: 'bhas', doctor: 'Bhaskar A Ainala K', day: 'Tuesday' });
 });
 
 test('Filter Schedules - blank search (shows all) @schedule', async ({ page }) => {
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
-    await branchPortalPage.filterSchedules({ searchText: '', doctor: 'Bhaskar A Ainalaa', day: 'Tuesday' });
+    await branchPortalPage.filterSchedules({ searchText: '', doctor: 'Bhaskar A Ainala K', day: 'Tuesday' });
 });
 
 test('Filter Schedules - no matching search text @schedule', async ({ page }) => {
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
-    await branchPortalPage.filterSchedules({ searchText: 'zzzzzzz', doctor: 'Bhaskar A Ainalaa', day: 'Tuesday' });
+    await branchPortalPage.filterSchedules({ searchText: 'zzzzzzz', doctor: 'Bhaskar A Ainala K', day: 'Tuesday' });
 });
 
 // ─── Specializations ──────────────────────────────────────────────────────────
@@ -768,7 +768,7 @@ test('Book Appointment - valid data @appt', async ({ page }) => {
         patientText: 'dee', patientName: 'Deepthi K Konchada9346393986 • NE-PAT-26-1',
         type: 'Video Consultation', visitType: 'Follow-Up',
         department: 'Cardiology', specialization: 'Cardiology Specializzation Testt',
-        date: getDynamicDate(0), doctorName: 'Dr. Bhaskar A Ainalaa',
+        date: getDynamicDate(0), doctorName: 'Dr. Bhaskar A Ainala K',
         timeSlot: getDynamicTimeSlot(), notes: 'Follow-up consultation',
     });
 });
@@ -780,7 +780,7 @@ test('Book Appointment - past date (invalid) @appt', async ({ page }) => {
         patientText: 'dee', patientName: 'Deepthi K Konchada9346393986 • NE-PAT-26-1',
         type: 'Video Consultation', visitType: 'Follow-Up',
         department: 'Cardiology ', specialization: 'Cardiology Specializzation',
-        date: '2020-01-01', doctorName: 'Dr. Bhaskar A Ainalaa',
+        date: '2020-01-01', doctorName: 'Dr. Bhaskar A Ainala K',
         timeSlot: getDynamicTimeSlot(), notes: 'test',
     });
 });
@@ -793,7 +793,7 @@ test('Book Appointment - today as date (boundary) @appt', async ({ page }) => {
         patientText: 'dee', patientName: 'Deepthi K Konchada9346393986 • NE-PAT-26-1',
         type: 'Video Consultation', visitType: 'Follow-Up',
         department: 'Cardiology', specialization: 'Cardiology Specializzation Testt',
-        date: today, doctorName: 'Dr. Bhaskar A Ainalaa',
+        date: today, doctorName: 'Dr. Bhaskar A Ainala K',
         timeSlot: getDynamicTimeSlot(), notes: 'test',
     });
 });
@@ -805,7 +805,7 @@ test('Book Appointment - notes blank @appt', async ({ page }) => {
         patientText: 'dee', patientName: 'Deepthi K Konchada9346393986 • NE-PAT-26-1',
         type: 'Video Consultation', visitType: 'Follow-Up',
         department: 'Cardiology', specialization: 'Cardiology Specializzation',
-        date: getDynamicDate(0), doctorName: 'Dr. Bhaskar A Ainalaa',
+        date: getDynamicDate(0), doctorName: 'Dr. Bhaskar A Ainala K',
         timeSlot: getDynamicTimeSlot(), notes: '',
     });
 });
@@ -817,7 +817,7 @@ test('Book Appointment - notes with special characters @appt', async ({ page }) 
         patientText: 'dee', patientName: 'Deepthi K Konchada9346393986 • NE-PAT-26-1',
         type: 'Video Consultation', visitType: 'Follow-Up',
         department: 'Cardiology', specialization: 'Cardiology Specializzation Testt',
-        date: getDynamicDate(0), doctorName: 'Dr. Bhaskar A Ainalaa',
+        date: getDynamicDate(0), doctorName: 'Dr. Bhaskar A Ainala K',
         timeSlot: getDynamicTimeSlot(), notes: '@#$%^&*()',
     });
 });
@@ -841,7 +841,7 @@ test('Filter Appointments - valid filters @filterappt', async ({ page }) => {
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
     await branchPortalPage.filterAppointments({
-        searchText: 'deepthi', doctor: 'Dr. Bhaskar A Ainalaa',
+        searchText: 'deepthi', doctor: 'Dr. Bhaskar A Ainala K',
         startDate: getDynamicDate(0), endDate: getDynamicDate(0),
     });
 });
@@ -859,7 +859,7 @@ test('Filter Appointments - special characters in search @filterappt', async ({ 
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
     await branchPortalPage.filterAppointments({
-        searchText: '@#$%', doctor: 'Dr. Bhaskar A Ainalaa',
+        searchText: '@#$%', doctor: 'Dr. Bhaskar A Ainala K',
         startDate: getDynamicDate(0), endDate: getDynamicDate(0),
     });
 });
@@ -868,7 +868,7 @@ test('Filter Appointments - no matching patient @filterappt', async ({ page }) =
     const poManager = new POManagers(page);
     const branchPortalPage = poManager.BranchPortalPage();
     await branchPortalPage.filterAppointments({
-        searchText: 'zzzzzzzzz', doctor: 'Dr. Bhaskar A Ainalaa',
+        searchText: 'zzzzzzzzz', doctor: 'Dr. Bhaskar A Ainala K',
         startDate: getDynamicDate(0), endDate: getDynamicDate(0),
     });
 });

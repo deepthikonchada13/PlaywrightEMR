@@ -15,13 +15,13 @@ class BranchLoginPage
 
         await this.getstartedfreebtn.click();
         await this.branchadmin.click();
-        await this.hosipitalname.click();
+        // await this.hosipitalname.click();
         await this.username.fill('deepthivam1759@gmail.com');
-        await this.password.fill('Admin@123');
+        await this.password.fill('Branch@123');
         await this.loginbtn.click();
          await this.firstloginbtn.click();
     }
-
+    
   
 }
   module.exports = { BranchLoginPage };

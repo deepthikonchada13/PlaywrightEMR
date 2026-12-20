@@ -2,178 +2,206 @@ class BranchPortalPage {
     constructor(page) {
         this.page = page;
 
-        // Departments
-        this.departmentsBtn = page.getByRole('button', { name: '🏥 Departments' });
-        this.deptSearchInput = page.getByRole('textbox', { name: 'Search by name or code...' });
-
-        // Doctors
+        // ── Common ────────────────────────────────────────────────────────────
         this.enableNotificationsbtn = page.getByRole('button', { name: 'Enable Notifications' });
-        this.doctorsMenuBtn = page.getByRole('button', { name: '👨‍⚕️ Doctors ❯' });
-        this.allDoctorsBtn = page.getByRole('button', { name: '📋 All Doctors' });
-        this.addDoctorBtn = page.getByRole('button', { name: '+ Add Doctor' });
-        this.doctorFirstNameInput = page.getByRole('textbox', { name: 'e.g., John' });
-        this.doctorLastNameInput = page.getByRole('textbox', { name: 'e.g., Smith' });
-        this.doctorDobInput = page.getByRole('textbox').nth(3);
-        this.selectGenderDropdown = page.getByText('Select Gender');
-        this.doctorEmailInput = page.getByRole('textbox', { name: 'doctor@whitecoats.com' });
-        this.doctorMobileInput = page.getByRole('textbox', { name: '-digit mobile number' });
-        this.doctorRegInput = page.getByRole('textbox', { name: 'Medical Council registration' });
-        this.doctorAadharInput = page.getByRole('textbox', { name: '-digit Aadhar number' });
-        this.doctorQualificationInput = page.getByRole('textbox', { name: 'e.g., MBBS' });
-        this.doctorExperienceInput = page.getByRole('textbox', { name: 'Years of experience' });
-        this.selectDepartmentDropdown = page.getByRole('combobox').filter({ hasText: /^Select Department$/ });
-        this.selectSpecializationDropdown = page.getByRole('combobox').filter({ hasText: 'Select Specialization' });
-        this.doctorInPersonFeeInput = page.getByRole('textbox', { name: 'Fee' });
-        this.videoCheckbox = page.getByRole('checkbox', { name: '📹 Video' });
-        this.doctorVideoFeeInput = page.getByRole('textbox', { name: 'Fee' }).nth(1);
-        this.addDoctorSubmitBtn = page.getByRole('button', { name: 'Add Doctor', exact: true });
         this.cancelBtn = page.getByRole('button', { name: 'Cancel' });
 
-        // Schedules
-        this.schedulesBtn = page.getByRole('button', { name: '📅 Schedules' });
-        this.createScheduleBtn = page.getByRole('button', { name: '+ Create Schedule' });
-        this.scheduleDocSearchInput = page.getByRole('textbox', { name: 'Select or search doctor...' });
-        this.scheduleRoomInput = page.getByRole('textbox', { name: 'e.g.,' });
-        this.scheduleMonBtn = page.getByRole('button', { name: 'Mon' });
-        this.scheduleWedBtn = page.getByRole('button', { name: 'Wed' });
-        this.scheduleThuBtn = page.getByRole('button', { name: 'Thu' });
-        this.scheduleStartTimeInput = page.locator('input[type="time"]').first();
-        this.scheduleEndTimeInput = page.locator('input[type="time"]').nth(1);
-        this.scheduleSlotDurationDropdown = page.getByRole('combobox').filter({ hasText: 'minutes' });
-        this.scheduleMaxPatientsInput = page.locator('div:nth-child(4) > .form-input');
-        this.scheduleTypeDropdown = page.getByRole('combobox').filter({ hasText: '🏥 In-Person Only' });
-        this.createScheduleSubmitBtn = page.getByRole('button', { name: 'Create Schedule', exact: true });
-        this.scheduleSearchInput = page.getByRole('textbox', { name: 'Search by doctor name, ID, or' });
-        this.scheduleAllDoctorsDropdown = page.getByRole('combobox').filter({ hasText: 'All Doctors' });
-        this.scheduleAllDaysDropdown = page.getByRole('combobox').filter({ hasText: 'All Days' });
-        this.scheduleActiveBtn = page.getByRole('button', { name: 'Active', exact: true });
-        this.scheduleAllBtn = page.getByRole('button', { name: 'All', exact: true });
+        // ── Dashboard ─────────────────────────────────────────────────────────
+        this.dashboardBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Dashboard' }) });
 
-        // Specializations
-        this.specializationsBtn = page.getByRole('button', { name: '🎓 Specializations' });
-        this.specializationSearchInput = page.getByRole('textbox', { name: 'Search by name or description' });
-        this.specializationInactiveBtn = page.getByRole('button', { name: 'Inactive (0)' });
-        this.specializationActiveBtn = page.getByRole('button', { name: 'Active (6)' });
+        // ── Departments ───────────────────────────────────────────────────────
+        this.departmentsBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Departments' }) });
+        this.deptSearchInput = page.getByRole('textbox', { name: 'Search by name or code...' });
+
+        // ── Doctors ───────────────────────────────────────────────────────────
+        this.doctorsMenuBtn       = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Doctors' }) });
+        this.allDoctorsBtn        = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'All Doctors' }) });
+        this.schedulesBtn         = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Schedules' }) });
+        this.leaveApprovalsBtn    = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Leave Approvals' }) });
+        this.specializationsBtn   = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Specializations' }) });
+        this.addDoctorBtn         = page.getByRole('button', { name: '+ Add Doctor' });
+        this.doctorFirstNameInput = page.getByPlaceholder('e.g., John');
+        this.doctorLastNameInput  = page.getByPlaceholder('e.g., Smith');
+        this.doctorDobInput       = page.getByRole('textbox').nth(3);
+        this.selectGenderDropdown = page.getByText('Select Gender');
+        this.doctorEmailInput     = page.getByPlaceholder('doctor@whitecoats.com');
+        this.doctorMobileInput    = page.getByPlaceholder('-digit mobile number');
+        this.doctorRegInput       = page.getByPlaceholder('Medical Council registration');
+        this.doctorAadharInput    = page.getByPlaceholder('-digit Aadhar number');
+        this.doctorQualificationInput  = page.getByPlaceholder('e.g., MBBS');
+        this.doctorExperienceInput     = page.getByPlaceholder('Years of experience');
+        this.selectDepartmentDropdown  = page.getByRole('combobox').filter({ hasText: /^Select Department$/ });
+        this.selectSpecializationDropdown = page.getByRole('combobox').filter({ hasText: 'Select Specialization' });
+        this.doctorInPersonFeeInput    = page.getByRole('textbox', { name: 'Fee' });
+        this.videoCheckbox             = page.getByRole('checkbox', { name: 'Video' });
+        this.doctorVideoFeeInput       = page.getByRole('textbox', { name: 'Fee' }).nth(1);
+        this.addDoctorSubmitBtn        = page.getByRole('button', { name: 'Add Doctor', exact: true });
+
+        // ── Schedules ─────────────────────────────────────────────────────────
+        this.createScheduleBtn           = page.getByRole('button', { name: '+ Create Schedule' });
+        this.scheduleDocSearchInput      = page.getByPlaceholder('Select or search doctor...');
+        this.scheduleRoomInput           = page.getByPlaceholder('e.g., 301');
+        this.scheduleMonBtn              = page.getByRole('button', { name: 'Mon' });
+        this.scheduleWedBtn              = page.getByRole('button', { name: 'Wed' });
+        this.scheduleThuBtn              = page.getByRole('button', { name: 'Thu' });
+        this.scheduleStartTimeBtn        = page.locator('#sched-start-time');
+        this.scheduleEndTimeBtn          = page.locator('#sched-end-time');
+        this.scheduleSlotDurationDropdown = page.getByRole('combobox').filter({ hasText: 'minutes' });
+        this.scheduleMaxPatientsInput    = page.locator('div:nth-child(4) > .form-input');
+        this.scheduleTypeDropdown        = page.getByRole('combobox').filter({ hasText: 'In-Person Only' });
+        this.createScheduleSubmitBtn     = page.getByRole('button', { name: 'Create Schedule', exact: true });
+        this.scheduleSearchInput         = page.getByPlaceholder('Search by doctor name, ID, or');
+        this.scheduleAllDoctorsDropdown  = page.getByRole('combobox').filter({ hasText: 'All Doctors' });
+        this.scheduleAllDaysDropdown     = page.getByRole('combobox').filter({ hasText: 'All Days' });
+        this.scheduleActiveBtn           = page.getByRole('button', { name: 'Active', exact: true });
+        this.scheduleAllBtn              = page.getByRole('button', { name: 'All', exact: true });
+
+        // ── Specializations ───────────────────────────────────────────────────
+        this.specializationSearchInput  = page.getByPlaceholder('Search by name or description');
+        this.specializationInactiveBtn  = page.getByRole('button', { name: 'Inactive (0)' });
+        this.specializationActiveBtn    = page.getByRole('button', { name: 'Active (6)' });
         this.specializationDeptDropdown = page.getByRole('combobox');
 
-        // Staff
-        this.staffMenuBtn = page.getByRole('button', { name: '👥 Staff Management ❯' });
-        this.allStaffBtn = page.getByRole('button', { name: '📋 All Staff' });
-        this.addStaffBtn = page.getByRole('button', { name: '➕ Add Staff Member' });
-        this.staffFirstNameInput = page.getByRole('textbox', { name: 'e.g., John' });
-        this.staffLastNameInput = page.getByRole('textbox', { name: 'e.g., Smith' });
-        this.staffDobInput = page.getByRole('textbox').nth(5);
-        this.staffGenderDropdown = page.getByRole('combobox').filter({ hasText: 'Select Gender' });
+        // ── Staff Management ──────────────────────────────────────────────────
+        this.staffMenuBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Staff Management' }) });
+        this.allStaffBtn       = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'All Staff' }) });
+        this.attendanceBtn     = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Attendance' }) });
+        this.addStaffBtn       = page.getByRole('button', { name: 'Add Staff Member' });
+        this.staffFirstNameInput    = page.getByPlaceholder('e.g., John');
+        this.staffLastNameInput     = page.getByPlaceholder('e.g., Smith');
+        this.staffDobInput          = page.getByRole('textbox').nth(5);
+        this.staffGenderDropdown    = page.getByRole('combobox').filter({ hasText: 'Select Gender' });
         this.staffBloodGroupDropdown = page.getByRole('combobox').filter({ hasText: 'Select Blood Group' });
-        this.staffEmailInput = page.getByRole('textbox', { name: 'staff@email.com' });
-        this.staffMobileInput = page.getByRole('textbox', { name: '-digit mobile number' });
-        this.staffRoleDropdown = page.getByRole('combobox').filter({ hasText: 'Select Role' });
-        this.staffDeptDropdown = page.getByRole('combobox').filter({ hasText: 'Select Department' });
-        this.staffShiftDropdown = page.getByRole('combobox').filter({ hasText: 'Select Shift' });
-        this.staffJoiningDateInput = page.locator('input[type="date"]').nth(3);
-        this.staffSalaryInput = page.locator('input[type="text"]').nth(4);
-        this.addStaffSubmitBtn = page.getByRole('button', { name: 'Add Staff', exact: true });
+        this.staffEmailInput        = page.getByPlaceholder('staff@email.com');
+        this.staffMobileInput       = page.getByPlaceholder('-digit mobile number');
+        this.staffRoleDropdown      = page.getByRole('combobox').filter({ hasText: 'Select Role' });
+        this.staffDeptDropdown      = page.getByRole('combobox').filter({ hasText: 'Select Department' });
+        this.staffShiftDropdown     = page.getByRole('combobox').filter({ hasText: 'Select Shift' });
+        this.staffJoiningDateInput  = page.locator('input[type="date"]').nth(3);
+        this.staffSalaryInput       = page.locator('input[type="text"]').nth(4);
+        this.addStaffSubmitBtn      = page.getByRole('button', { name: 'Add Staff', exact: true });
 
-        // Patients
-        this.patientsMenuBtn = page.getByRole('button', { name: '👥 Patients ❯' });
-        this.allPatientsBtn = page.getByRole('button', { name: '📋 All Patients' });
-        this.addPatientBtn = page.getByRole('button', { name: '+ Add Patient' });
-        this.patientFirstNameInput = page.getByRole('textbox', { name: 'e.g., John' });
-        this.patientLastNameInput = page.getByRole('textbox', { name: 'e.g., Smith' });
-        this.patientAgeInput = page.getByRole('textbox', { name: 'e.g., 35' });
-        this.patientgadianname=page.locator("[placeholder='Full name of guardian']");
-        this.patiengadianphonenumber=page.locator("[placeholder='10-digit mobile number']");
-        this.patientgadianrelation=page.getByRole('combobox').filter({ hasText: 'Father' }).first();
-        this.check=page.locator("[type='checkbox']");
-
-        this.patientGenderDropdown = page.getByRole('combobox').filter({ hasText: 'Select Gender' });
+        // ── Patients ──────────────────────────────────────────────────────────
+        this.patientsMenuBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Patients' }) }).first();
+        this.allPatientsBtn       = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'All Patients' }) });
+        this.patientSearchMenuBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Search' }) });
+        this.bulkImportBtn        = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Bulk Import' }) });
+        this.addPatientBtn        = page.getByRole('button', { name: '+ Add Patient' });
+        this.patientFirstNameInput  = page.getByPlaceholder('e.g., John');
+        this.patientLastNameInput   = page.getByPlaceholder('e.g., Smith');
+        this.patientAgeInput        = page.getByPlaceholder('e.g., 35');
+        this.patientgadianname      = page.locator("[placeholder='Full name of guardian']");
+        this.patiengadianphonenumber = page.locator("[placeholder='10-digit mobile number']");
+        this.patientgadianrelation  = page.getByRole('combobox').filter({ hasText: 'Father' }).first();
+        this.check                  = page.locator("[type='checkbox']");
+        this.patientGenderDropdown  = page.getByRole('combobox').filter({ hasText: 'Select Gender' });
         this.patientBloodGroupDropdown = page.getByRole('combobox').filter({ hasText: 'Select Blood Group (Optional)' });
-        this.patientEmailInput = page.getByRole('textbox', { name: 'patient@email.com' });
-        this.patientMobileInput = page.getByRole('textbox', { name: '-digit mobile number' }).first();
-        this.patientAadharInput = page.getByRole('textbox', { name: '-digit Aadhar number' });
-        this.patientSourceDropdown = page.getByRole('combobox').filter({ hasText: 'Select Source' });
-        this.patientEmergencyNameInput = page.getByRole('textbox', { name: 'e.g., Jane Doe' });
-        this.patientEmergencyMobileInput = page.getByRole('textbox', { name: '-digit mobile number' }).nth(1);
-        this.patientRelationDropdown = page.getByRole('combobox').filter({ hasText: 'Select Relation' });
-        this.patientNotesInput = page.getByRole('textbox', { name: 'Describe symptoms or add' });
-        this.patientConsentCheckbox = page.getByRole('checkbox', { name: 'Patient Consent: I confirm' });
-        this.addPatientSubmitBtn = page.getByRole('button', { name: 'Add Patient', exact: true });
+        this.patientEmailInput      = page.getByPlaceholder('patient@email.com');
+        this.patientMobileInput     = page.getByPlaceholder('-digit mobile number').first();
+        this.patientAadharInput     = page.getByPlaceholder('-digit Aadhar number');
+        this.patientSourceDropdown  = page.getByRole('combobox').filter({ hasText: 'Select Source' });
+        this.patientEmergencyNameInput   = page.getByPlaceholder('e.g., Jane Doe');
+        this.patientEmergencyMobileInput = page.getByPlaceholder('-digit mobile number').nth(1);
+        this.patientRelationDropdown     = page.getByRole('combobox').filter({ hasText: 'Select Relation' });
+        this.patientNotesInput           = page.getByPlaceholder('Describe symptoms or add');
+        this.patientConsentCheckbox      = page.getByRole('checkbox', { name: 'Patient Consent: I confirm' });
+        this.addPatientSubmitBtn         = page.getByRole('button', { name: 'Add Patient', exact: true });
 
-        // Appointments
-        this.appointmentsMenuBtn = page.getByRole('button', { name: '📅 Appointments ❯' });
-        this.Allappointments = page.getByRole('button', { name: 'All Appointments' });
-        this.bookAppointmentBtn = page.getByRole('button', { name: '➕ Book Appointment' });
-        this.apptPatientSearchInput = page.getByRole('textbox', { name: 'Search by name, phone, or' });
-        this.apptNextDetailsBtn = page.getByRole('button', { name: 'Next: Appointment Details' });
-        this.apptTypeDropdown = page.getByRole('combobox').filter({ hasText: 'In-Person Visit' });
-        this.apptVisitTypeDropdown = page.getByRole('combobox').filter({ hasText: 'Regular' });
-        this.apptDeptDropdown = page.getByRole('combobox').filter({ hasText: 'Select Department' });
-        this.apptSpecializationDropdown = page.getByRole('combobox').filter({ hasText: 'All Specializations' });
-        this.apptDateInput = page.locator('input[type="date"]');
-        this.apptDoctorSearchInput = page.getByRole('textbox', { name: 'Select or search doctor...' });
-        this.apptNotesInput = page.getByRole('textbox', { name: 'Brief description of the' });
-        this.apptNextReviewBtn = page.getByRole('button', { name: 'Next: Review' });
-        this.apptProceedPaymentBtn = page.getByRole('button', { name: 'Proceed to Payment' });
+        // ── Appointments ──────────────────────────────────────────────────────
+        this.appointmentsMenuBtn  = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Appointments' }) }).first();
+        this.Allappointments      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'All Appointments' }) });
+        this.appointmentsTodayBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Today' }) });
+        this.bookAppointmentBtn   = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Book Appointment' }) });
+        this.apptPatientSearchInput  = page.getByPlaceholder('Search by name, phone, or patient ID...');
+        this.apptNextDetailsBtn      = page.getByRole('button', { name: 'Next: Appointment Details' });
+        this.apptTypeDropdown        = page.locator('[role="combobox"]').nth(0);
+        this.apptVisitTypeDropdown   = page.locator('[role="combobox"]').nth(1);
+        this.apptDeptDropdown        = page.locator('[role="combobox"]').nth(2);
+        this.apptSpecializationDropdown = page.locator('[role="combobox"]').nth(3);
+        this.apptDateBtn             = page.locator('button.wc-datepicker-trigger');
+        this.apptDoctorSearchInput   = page.getByPlaceholder('Select or search doctor...');
+        this.apptNotesInput          = page.getByPlaceholder('Brief description of the reason for appointment');
+        this.apptNextReviewBtn       = page.getByRole('button', { name: 'Next: Review' });
+        this.apptProceedPaymentBtn   = page.getByRole('button', { name: 'Proceed to Payment' });
         this.apptSharePaymentLinkBtn = page.getByRole('button', { name: 'Share Payment Link (SMS)' });
-        this.apptSearchInput = page.getByRole('textbox', { name: 'Search patient, phone or' });
-        this.apptClearSearchBtn = page.getByRole('button', { name: 'Clear search' });
-        this.apptAllDoctorsDropdown = page.getByRole('combobox').filter({ hasText: 'All Doctors' });
-        this.apptAllDatesDropdown = page.getByRole('combobox').filter({ hasText: 'All Dates' });
-        this.apptStartDateInput = page.getByRole('textbox').nth(1);
-        this.apptEndDateInput = page.getByRole('textbox').nth(2);
-        this.apptAllTypesDropdown = page.getByRole('combobox').filter({ hasText: 'All Types' });
+        this.apptSearchInput         = page.getByPlaceholder('Search patient, phone or appointment...');
+        this.apptClearSearchBtn      = page.getByRole('button', { name: 'Clear search' });
+        this.apptAllDoctorsDropdown  = page.getByRole('combobox').filter({ hasText: 'All Doctors' });
+        this.apptAllDatesDropdown    = page.getByRole('combobox').filter({ hasText: 'Today' });
+        this.apptStartDateInput      = page.locator("input[type='date']").first();
+        this.apptEndDateInput        = page.locator("input[type='date']").last();
+        this.apptAllTypesDropdown    = page.getByRole('combobox').filter({ hasText: 'All Types' });
 
-        // Billing - Invoices
-        this.billingMenuBtn = page.getByRole('button', { name: '💰 Billing ❯' });
-        this.invoicesBtn = page.getByRole('button', { name: '📄 Invoices' });
-        this.createInvoiceBtn = page.getByRole('button', { name: '+ Create Invoice' });
-        this.invoicePatientSearchInput = page.getByRole('textbox', { name: 'Search patient by name, phone' });
-        this.invoiceServiceDescInput = page.getByRole('textbox', { name: 'Service description' });
-        this.invoiceQtyInput = page.getByRole('textbox', { name: '1' });
-        this.invoicePriceInput = page.getByRole('textbox', { name: '0' });
-        this.invoiceDiscountInput = page.locator('input[type="text"]').nth(2);
-        this.createInvoiceSubmitBtn = page.locator('.btn-content').filter({ hasText: 'Create Invoice' }).last();
-        this.invoiceSearchInput = page.getByRole('textbox', { name: 'Search by invoice number,' });
-        this.invoiceClearSearchBtn = page.getByRole('button', { name: 'Clear search' });
-        this.invoiceStartDateInput = page.getByRole('textbox').nth(1);
-        this.invoiceEndDateInput = page.getByRole('textbox').nth(2);
-        this.invoiceClearFiltersBtn = page.getByRole('button', { name: 'Clear Filters' });
-        this.invoiceStatusDropdown = page.getByRole('combobox').filter({ hasText: 'All Status' });
+        // ── Billing ───────────────────────────────────────────────────────────
+        this.billingMenuBtn   = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Billing' }) }).first();
+        this.invoicesBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Invoices' }) });
+        this.paymentsBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Payments' }) });
+        this.refundsBtn       = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Refunds' }) });
+        this.adHocServicesBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Ad-hoc Services' }) });
 
-        // Billing - Payments
-        this.paymentsBtn = page.getByRole('button', { name: '💳 Payments' });
-        this.paymentSearchInput = page.getByRole('textbox', { name: 'Search by payment ID, invoice' });
-        this.paymentTimeDropdown = page.getByRole('combobox').filter({ hasText: 'All Time' });
+        // Invoices
+        this.createInvoiceBtn          = page.getByRole('button', { name: '+ Create Invoice' });
+        this.invoicePatientSearchInput = page.getByPlaceholder('Search patient by name, phone, or ID...');
+        this.patientname=page.locator('div[role="button"]').filter({hasText: 'Deepthi K Konchada'});
+        this.invoiceServiceDescInput   = page.getByPlaceholder('Service description');
+        this.invoiceQtyInput           = page.getByPlaceholder('1');
+        this.invoicePriceInput         = page.getByPlaceholder('0');
+        this.invoiceDiscountInput      = page.locator('input[type="text"]').nth(2);
+        this.createInvoiceSubmitBtn    = page.locator('.btn-content').filter({ hasText: 'Create Invoice' }).last();
+        this.invoiceSearchInput        = page.getByPlaceholder('Search by invoice number, patient name, or ID...');
+        this.invoiceClearSearchBtn     = page.getByRole('button', { name: 'Clear search' });
+        this.invoiceStartDateInput     = page.locator("input[type='date']").first();
+        this.invoiceEndDateInput       = page.locator("input[type='date']").last();
+        this.invoiceClearFiltersBtn    = page.getByRole('button', { name: 'Clear Filters' });
+        this.invoiceStatusDropdown     = page.getByRole('combobox').filter({ hasText: 'All Status' });
+
+        // Payments
+        this.paymentSearchInput    = page.getByPlaceholder('Search by payment ID, invoice');
+        this.paymentTimeDropdown   = page.getByRole('combobox').filter({ hasText: 'All Time' });
         this.paymentMethodDropdown = page.getByRole('combobox').filter({ hasText: 'All Methods' });
         this.paymentStatusDropdown = page.getByRole('combobox').filter({ hasText: 'All Status' });
 
-        // Billing - Ad-hoc Services
-        this.adHocServicesBtn = page.getByRole('button', { name: '🧾 Ad-hoc Services' });
-        this.addServiceBtn = page.getByRole('button', { name: '➕ Add Service' });
-        this.serviceNameInput = page.getByRole('textbox', { name: 'e.g. Monsoon Fever' });
-        this.servicePriceInput = page.getByRole('spinbutton').first();
-        this.serviceRefPriceInput = page.getByRole('spinbutton', { name: 'Optional reference price' });
-        this.serviceQtyInput = page.getByRole('spinbutton').nth(2);
-        this.serviceExpiryInput = page.getByRole('textbox').nth(3);
-        this.serviceDescTextarea = page.locator('textarea');
-        this.serviceReasonInput = page.getByRole('textbox', { name: 'Why this service is being' });
-        this.addAndUseInBillBtn = page.getByRole('button', { name: 'Add & Use in Bill' });
-        this.serviceSearchInput = page.getByRole('textbox', { name: 'Search by name or code...' });
+        // Ad-hoc Services
+        this.addServiceBtn        = page.getByRole('button', { name: 'Add Service' });
+        this.serviceNameInput     = page.getByPlaceholder('e.g. Monsoon Fever Consultation Package');
+        this.servicePriceInput    = page.getByRole('spinbutton').first();
+        this.serviceRefPriceInput = page.getByPlaceholder('Optional reference price');
+        this.serviceQtyInput      = page.getByRole('spinbutton').nth(2);
+        this.serviceExpiryInput   = page.getByRole('textbox').nth(3);
+        this.serviceDescTextarea  = page.locator('textarea');
+        this.serviceReasonInput   = page.getByPlaceholder('Why this service is being added temporarily');
+        this.addAndUseInBillBtn   = page.getByRole('button', { name: 'Add & Use in Bill' });
+        this.serviceSearchInput   = page.getByRole('textbox', { name: 'Search by name or code...' });
         this.serviceClearSearchBtn = page.getByRole('button', { name: 'Clear search' });
         this.serviceStatusDropdown = page.getByRole('combobox').filter({ hasText: 'All Statuses' });
 
-        // Billing - Refunds
-        this.refundsBtn = page.getByRole('button', { name: '↩️ Refunds' });
-        this.refundSearchInput = page.getByRole('textbox', { name: 'Search by refund ID, invoice' });
-        this.refundClearSearchBtn = page.getByRole('button', { name: 'Clear search' });
-        this.refundStatusDropdown = page.getByRole('combobox').filter({ hasText: 'All Status' });
-        this.refundMethodDropdown = page.getByRole('combobox').filter({ hasText: 'All Methods' });
-        this.refundStartDateInput = page.getByRole('textbox').nth(1);
-        this.refundEndDateInput = page.getByRole('textbox').nth(2);
+        // Refunds
+        this.refundSearchInput     = page.getByRole('textbox', { name: 'Search by refund ID, invoice' });
+        this.refundClearSearchBtn  = page.getByRole('button', { name: 'Clear search' });
+        this.refundStatusDropdown  = page.getByRole('combobox').filter({ hasText: 'All Status' });
+        this.refundMethodDropdown  = page.getByRole('combobox').filter({ hasText: 'All Methods' });
+        this.refundStartDateInput  = page.getByRole('textbox').nth(1);
+        this.refundEndDateInput    = page.getByRole('textbox').nth(2);
         this.refundResetFiltersBtn = page.getByRole('button', { name: 'Reset Filters' });
 
-        // Error messages
-        this.errorMessages = page.locator('.error, .error-message, [class*="error"], [class*="invalid"], .text-red, .text-danger, .alert-error');
+        // ── Reports ───────────────────────────────────────────────────────────
+        this.reportsMenuBtn              = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Reports' }) });
+        this.reportsDailySummaryBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Daily Summary' }) });
+        this.reportsAppointmentsBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Appointments' }) }).nth(1);
+        this.reportsRevenueBtn           = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Revenue' }) });
+        this.reportsCommunicationLogsBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Communication Logs' }) });
+
+        // ── Support & Helpdesk ────────────────────────────────────────────────
+        this.supportMenuBtn      = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Support & Helpdesk' }) });
+        this.supportDashboardBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Support Dashboard' }) });
+        this.ticketManagementBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Ticket Management' }) });
+
+        // ── Settings ──────────────────────────────────────────────────────────
+        this.settingsMenuBtn = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'Settings' }) });
+        this.myAccountBtn    = page.locator('button.nav-item').filter({ has: page.locator('span.nav-item-label', { hasText: 'My Account' }) });
+
+        // ── Error / Validation ────────────────────────────────────────────────
+        this.errorMessages       = page.locator('.error, .error-message, [class*="error"], [class*="invalid"], .text-red, .text-danger, .alert-error');
         this.formValidationErrors = page.locator('input:invalid, select:invalid, textarea:invalid');
     }
 
@@ -208,7 +236,23 @@ class BranchPortalPage {
         await this.videoCheckbox.check();
         await this.doctorVideoFeeInput.fill(videoFee);
         await this.addDoctorSubmitBtn.click();
+    }
 
+    async submitDoctorFormEmpty() {
+        await this.enableNotificationsbtn.click();
+        await this.doctorsMenuBtn.click();
+        await this.allDoctorsBtn.click();
+        await this.addDoctorBtn.click();
+        await this.addDoctorSubmitBtn.click();
+    }
+
+    async _pickTime(time) {
+        const [hour, minute] = time.split(':');
+        const popup = this.page.locator('.wc-timepicker-popup');
+        await popup.waitFor({ state: 'visible' });
+        const cols = popup.locator('.wc-timepicker-col');
+        await cols.nth(0).locator('button.wc-timepicker-item', { hasText: hour }).click();
+        await cols.nth(1).locator('button.wc-timepicker-item', { hasText: minute }).click();
     }
 
     async createSchedule({ doctorName, room, startTime, endTime, slotDuration, maxPatients }) {
@@ -217,18 +261,24 @@ class BranchPortalPage {
         await this.schedulesBtn.click();
         await this.createScheduleBtn.click();
         await this.scheduleDocSearchInput.click();
-        await this.page.getByText(doctorName).click();
+        await this.scheduleDocSearchInput.fill(doctorName);
+        await this.page.waitForTimeout(800);
+        const doctorOption = this.page.locator('[role="dialog"] [role="button"]').filter({ hasText: doctorName }).first();
+        await doctorOption.waitFor({ state: 'visible' });
+        await doctorOption.click();
         await this.scheduleRoomInput.fill(room);
         await this.scheduleMonBtn.click();
         await this.scheduleWedBtn.click();
         await this.scheduleThuBtn.click();
-        await this.scheduleStartTimeInput.fill(startTime);
-        await this.scheduleEndTimeInput.fill(endTime);
+        await this.scheduleStartTimeBtn.click();
+        await this._pickTime(startTime);
+        await this.scheduleEndTimeBtn.click();
+        await this._pickTime(endTime);
         await this.scheduleSlotDurationDropdown.click();
         await this.page.getByRole('option', { name: slotDuration }).click();
         await this.scheduleMaxPatientsInput.fill(maxPatients);
         await this.scheduleTypeDropdown.click();
-        await this.page.getByRole('option', { name: '🏥📹 Both (In-Person & Video)' }).click();
+        await this.page.getByRole('option', { name: 'Both (In-Person & Video)' }).click();
         await this.createScheduleSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -251,15 +301,12 @@ class BranchPortalPage {
     }
 
     async filterSpecializations({ searchText, department }) {
-
         await this.enableNotificationsbtn.click();
         await this.doctorsMenuBtn.click();
         await this.schedulesBtn.click();
         await this.specializationsBtn.click();
         await this.specializationSearchInput.fill(searchText);
-        // await this.page.getByRole('button', { name: 'Clear search' }).click();
         await this.specializationInactiveBtn.click();
-        // await this.specializationActiveBtn.click();
         await this.specializationDeptDropdown.click();
         await this.page.getByRole('option', { name: department }).click();
     }
@@ -290,6 +337,14 @@ class BranchPortalPage {
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
 
+    async submitStaffFormEmpty() {
+        await this.enableNotificationsbtn.click();
+        await this.staffMenuBtn.click();
+        await this.allStaffBtn.click();
+        await this.addStaffBtn.click();
+        await this.addStaffSubmitBtn.click();
+    }
+
     async addPatient({ firstName, lastName, age, gender, bloodGroup, email, mobile, aadhar, source, emergencyName, emergencyMobile, relation, notes }) {
         await this.enableNotificationsbtn.click();
         await this.patientsMenuBtn.click();
@@ -317,12 +372,49 @@ class BranchPortalPage {
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
 
+    async submitPatientFormWithoutConsent({ firstName, lastName, age, gender, bloodGroup, email, mobile, aadhar, source, emergencyName, emergencyMobile, relation, notes }) {
+        await this.enableNotificationsbtn.click();
+        await this.patientsMenuBtn.click();
+        await this.allPatientsBtn.click();
+        await this.addPatientBtn.click();
+        await this.patientFirstNameInput.fill(firstName);
+        await this.patientLastNameInput.fill(lastName);
+        await this.patientAgeInput.fill(age);
+        await this.patientGenderDropdown.click();
+        await this.page.getByRole('option', { name: gender }).click();
+        await this.patientBloodGroupDropdown.click();
+        await this.page.getByRole('option', { name: bloodGroup, exact: true }).click();
+        await this.patientEmailInput.fill(email);
+        await this.patientMobileInput.fill(mobile);
+        await this.patientAadharInput.fill(aadhar);
+        await this.patientSourceDropdown.click();
+        await this.page.getByRole('option', { name: source }).click();
+        await this.patientEmergencyNameInput.fill(emergencyName);
+        await this.patientEmergencyMobileInput.fill(emergencyMobile);
+        await this.patientRelationDropdown.click();
+        await this.page.getByRole('option', { name: relation }).click();
+        await this.patientNotesInput.fill(notes);
+        await this.addPatientSubmitBtn.click();
+        this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
+    }
+
+    async _pickDate(date) {
+        // date format: YYYY-MM-DD
+        const [year, month, day] = date.split('-').map(Number);
+        const popup = this.page.locator('.wc-datepicker-popup');
+        await popup.waitFor({ state: 'visible' });
+        await popup.locator('select[aria-label="Month"]').selectOption(String(month - 1));
+        await popup.locator('select[aria-label="Year"]').selectOption(String(year));
+        await popup.locator('.wc-datepicker-day:not([disabled])').filter({ hasText: new RegExp(`^${day}$`) }).first().click();
+    }
+
     async bookAppointment({ patientName, patientText, type, visitType, department, specialization, date, doctorName, timeSlot, notes }) {
         await this.enableNotificationsbtn.click();
         await this.appointmentsMenuBtn.click();
         await this.bookAppointmentBtn.click();
         await this.apptPatientSearchInput.fill(patientText);
-        await this.page.getByText(patientName).click();
+        await this.page.waitForTimeout(800);
+        await this.page.locator('[role="button"]').filter({ hasText: patientName.split('•')[0].trim() }).first().click();
         await this.apptNextDetailsBtn.click();
         await this.apptTypeDropdown.click();
         await this.page.getByRole('option', { name: type }).first().click();
@@ -332,15 +424,20 @@ class BranchPortalPage {
         await this.page.getByRole('option', { name: department }).first().click();
         await this.apptSpecializationDropdown.click();
         await this.page.getByRole('option', { name: specialization }).first().click();
-        await this.apptDateInput.fill(date);
-        await this.apptDoctorSearchInput.click();
-        await this.page.getByText(doctorName).click();
-        const preferredSlot = this.page.getByRole('button', { name: timeSlot });
-        const isDisabled = await preferredSlot.isDisabled().catch(() => true);
-        if (isDisabled) {
-            await this.page.locator('button[type="button"]:not([disabled])').filter({ hasText: /^\d{2}:\d{2}$/ }).first().click();
+        await this.apptDateBtn.click();
+        await this._pickDate(date);
+        await this.page.waitForTimeout(500);
+        await this.apptDoctorSearchInput.fill(doctorName);
+        await this.page.waitForTimeout(800);
+        await this.page.locator('[role="button"]').filter({ hasText: doctorName }).first().click();
+        await this.page.waitForTimeout(1500);
+        const slotBtns = this.page.locator('button[type="button"]').filter({ hasText: /^\d{2}:\d{2}$/ });
+        await slotBtns.first().waitFor({ state: 'visible', timeout: 10000 });
+        const preferred = slotBtns.filter({ hasText: timeSlot });
+        if (await preferred.count() > 0) {
+            await preferred.first().click();
         } else {
-            await preferredSlot.click();
+            await slotBtns.first().click();
         }
         await this.apptNotesInput.fill(notes);
         await this.apptNextReviewBtn.click();
@@ -354,19 +451,16 @@ class BranchPortalPage {
         await this.appointmentsMenuBtn.click();
         await this.Allappointments.click();
         await this.apptSearchInput.fill(searchText);
-        // await this.apptClearSearchBtn.click();
         await this.apptAllDoctorsDropdown.click();
         await this.page.getByRole('option', { name: doctor }).click();
         await this.page.getByRole('combobox').filter({ hasText: doctor }).click();
         await this.page.getByRole('option', { name: 'All Doctors' }).click();
         await this.apptAllDatesDropdown.click();
-        await this.page.getByRole('option', { name: 'Today' }).click();
-        await this.page.getByRole('combobox').filter({ hasText: 'Today' }).click();
+        // await this.page.getByRole('option', { name: 'Today' }).click();
+        // await this.page.getByRole('combobox').filter({ hasText: 'Today' }).click();
         await this.page.getByRole('option', { name: 'Custom Range' }).click();
         await this.apptStartDateInput.fill(startDate);
         await this.apptEndDateInput.fill(endDate);
-        // await this.page.getByRole('combobox').filter({ hasText: 'Custom Range' }).click();
-        // await this.page.getByRole('option', { name: 'All Dates' }).click();
         await this.apptAllTypesDropdown.click();
         await this.page.getByRole('option', { name: 'In-Person' }).click();
         await this.page.getByRole('combobox').filter({ hasText: 'In-Person' }).click();
@@ -381,7 +475,7 @@ class BranchPortalPage {
         await this.invoicesBtn.click();
         await this.createInvoiceBtn.click();
         await this.invoicePatientSearchInput.fill(patientText);
-        await this.page.getByText(patientName).click();
+        await this.patientname.click();
         await this.invoiceServiceDescInput.fill(serviceDesc);
         await this.invoiceQtyInput.fill(qty);
         await this.invoicePriceInput.fill(price);
@@ -395,13 +489,12 @@ class BranchPortalPage {
         await this.billingMenuBtn.click();
         await this.invoicesBtn.click();
         await this.invoiceSearchInput.fill(searchText);
-        // await this.invoiceClearSearchBtn.click();
         await this.invoiceStartDateInput.fill(startDate);
         await this.invoiceEndDateInput.fill(endDate);
         await this.invoiceClearFiltersBtn.click();
         await this.invoiceStatusDropdown.click();
         await this.page.getByRole('option', { name: 'Paid' }).click();
-       await this.page.getByRole('combobox').filter({ hasText: 'Paid' }).click();
+        await this.page.getByRole('combobox').filter({ hasText: 'Paid' }).click();
         await this.page.getByRole('option', { name: 'Pending' }).click();
         await this.page.getByRole('combobox').filter({ hasText: 'Pending' }).click();
         await this.page.getByRole('option', { name: 'Overdue' }).click();
@@ -453,7 +546,7 @@ class BranchPortalPage {
     async filterAdHocServices({ searchText, status }) {
         await this.enableNotificationsbtn.click();
         await this.billingMenuBtn.click();
-         await this.adHocServicesBtn.click();
+        await this.adHocServicesBtn.click();
         await this.serviceSearchInput.fill(searchText);
         await this.serviceClearSearchBtn.click();
         await this.serviceStatusDropdown.click();
@@ -467,7 +560,6 @@ class BranchPortalPage {
         await this.billingMenuBtn.click();
         await this.refundsBtn.click();
         await this.refundSearchInput.fill(searchText);
-        // await this.refundClearSearchBtn.click();
         await this.refundStatusDropdown.click();
         await this.page.getByRole('option', { name: 'Approved' }).click();
         await this.page.getByRole('combobox').filter({ hasText: 'Approved' }).click();

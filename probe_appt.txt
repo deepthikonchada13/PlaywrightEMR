@@ -1,0 +1,2 @@
+FATAL page.goto: Timeout 10000ms exceeded. | Call log: | [2m  - navigating to "https://sunshine.practiceplusservices.com/", waiting until "load"[22m url=about:blank
+nav https://sunshine.practiceplusservices.com/

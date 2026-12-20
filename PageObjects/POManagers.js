@@ -19,6 +19,7 @@ const { StaffPage2 } = require('../PageObjects/StaffPage2');
 
 
 
+
 class POManagers {
     constructor(page) {
         this.page = page;
@@ -40,12 +41,7 @@ class POManagers {
         this.branchPortalPage = new BranchPortalPage(this.page);
         this.doctorportalpagenew = new doctorPortalPageNew(this.page);
         this.staffpage2 = new StaffPage2(this.page);
-
-
-
-
-
-
+        // this.hospitalAdminPageNew = new HospitalAdminPageNew(this.page);
     }
 
     Loginpage() {
@@ -121,6 +117,10 @@ class POManagers {
     StaffPage2() {
         return this.staffpage2;
     }
+
+    // HospitalAdminPageNew() {
+    //     return this.hospitalAdminPageNew;
+    // }
 }
 
 module.exports = { POManagers };

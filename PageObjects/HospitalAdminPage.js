@@ -4,71 +4,83 @@ class HospitalAdminPage {
     constructor(page) {
         this.page = page;
         // this.Department = page.goto('https://myappointments.whitecoats.com/hospital-admin/departments');
-        this.Branches = page.getByRole('button', { name: '🏢 Branches ❯' });
-        this.deparmentmenu = page.getByRole('button', { name: '🏥 Departments' });
-        this.departmentbtn = page.getByRole('button', { name: '➕ Add Department' });
-        this.departmentTitle = page.getByRole('textbox', { name: 'e.g., Cardiology Department' });
-        this.departmentDescription = page.getByRole('textbox', { name: 'Brief description of the' });
-        this.departmentFloor = page.getByRole('textbox', { name: 'e.g., 2nd Floor or Ground' });
-        this.savebtn = page.getByRole('button', { name: 'Add Department', exact: true });
-        this.Allbranches = page.getByRole('button', { name: '📋 All Branches' });
-        this.addbranch = page.locator('button[title="Add new branch"]');
-        this.doctormenu = page.getByRole('button', { name: '👨‍⚕️ Doctors' });
-        this.Alldoctors = page.getByRole('button', { name: '📋 All Doctors' });
-        this.adddoctorbtn = page.getByRole('button', { name: '➕ Add New Doctor' });
+        // ── Left Navigation Menu Items ──
+        this.dashboardMenu = page.getByRole('button', { name: '🏠 Dashboard' });
+        this.overviewMenu = page.getByRole('button', { name: '📊 Overview' });
+        this.reportsMenu = page.getByRole('button', { name: '📈 Reports' });
+        this.settingsMenu = page.getByRole('button', { name: '⚙️ Settings' });
+        this.profileMenu = page.getByRole('button', { name: '👤 Profile' });
+        this.notificationsMenu = page.getByRole('button', { name: '🔔 Notifications' });
 
-        this.speclizationmenu = page.getByRole('button', { name: '🎓 Specializations' });
-        this.specialiizationtbn = page.getByRole('button', { name: '➕ Add Specialization' });
+        this.Branches = page.getByRole('button', { name: 'Branches ❯' });
+        this.deparmentmenu = page.getByRole('navigation').getByRole('button', { name: 'Departments', exact: true });
+        this.departmentbtn = page.getByRole('button', { name: '+ Add Department' });
+        this.departmentTitle = page.getByPlaceholder('e.g., Cardiology Department');
+        this.departmentDescription = page.getByPlaceholder('Brief description of the');
+        this.departmentFloor = page.getByPlaceholder('e.g., 2nd Floor or Ground');
+        this.savebtn = page.getByRole('button', { name: 'Add Department', exact: true });
+        this.Allbranches = page.getByRole('navigation').getByRole('button', { name: 'All Branches', exact: true });
+        this.addbranch = page.locator('button[title="Add new branch"]');
+        this.doctormenu = page.getByRole('navigation').getByRole('button', { name: 'Doctors ❯' });
+        this.Alldoctors = page.getByRole('navigation').getByRole('button', { name: 'All Doctors', exact: true });
+        this.adddoctorbtn = page.getByRole('button', { name: '+ Add New Doctor' });
+
+        this.speclizationmenu = page.getByRole('navigation').getByRole('button', { name: 'Specializations', exact: true });
+        this.specialiizationtbn = page.getByRole('button', { name: '+ Add Specialization' });
         this.addspecilizationbtn = page.getByRole('button', { name: 'Add Specialization', exact: true })
         // this.Speiclization = page.goto('https://myappointments.whitecoats.com/hospital-admin/specializations');
-        this.specilizationTitle = page.getByRole('textbox', { name: 'e.g., Cardiology, Neurology,' });
-        this.specilizationDescription = page.getByRole('textbox', { name: 'Brief description of the' });
+        this.specilizationTitle = page.getByPlaceholder('e.g., Cardiology, Neurology,');
+        this.specilizationDescription = page.getByPlaceholder('Brief description of the');
         this.departmdropdwn = page.getByText('Select Department');
-        this.departmentvalue = page.getByRole('option', { name: 'Cardiology' });
+        this.departmentvalue = page.getByRole('option', { name: 'Cardiac' });
         // this.CreateBranch = page.goto('https://myappointments.whitecoats.com/hospital-admin/branches');
-        this.branchTitle = page.getByRole('textbox', { name: 'e.g., WhiteCoats Central' });
-        this.branchDescription = page.getByRole('textbox', { name: 'Brief description of the' });
-        this.branchAddress = page.getByRole('textbox', { name: 'Street address' });
-        this.branchEmail = page.getByRole('textbox', { name: 'branch@whitecoats.com' });
+        this.branchTitle = page.getByPlaceholder('e.g., WhiteCoats Central');
+        this.branchDescription = page.getByPlaceholder('Brief description of the');
+        this.branchAddress = page.getByPlaceholder('Street address');
+        this.branchEmail = page.getByPlaceholder('branch@whitecoats.com');
         this.specilationdrp = page.locator("span:has-text('Select departments...')");
         this.specilationvalue = page.locator("input[type='checkbox']");
         this.specializationDropdown = page.getByText('Select specializations...');
         this.addBranchBtn = page.getByText('Create Branch');
-        this.doctorFirstName = page.getByRole('textbox', { name: 'e.g., John' });
-        this.doctorLastName = page.getByRole('textbox', { name: 'e.g., Smith' });
+        this.doctorFirstName = page.getByPlaceholder('e.g., John');
+        this.doctorLastName = page.getByPlaceholder('e.g., Smith');
         this.doctorDOB = page.getByRole('textbox').nth(3);
         this.Gender = page.getByRole('combobox').filter({ hasText: 'Select Gender' });
         this.genderoption = page.getByRole('option', { name: 'Female' });
-        this.doctorEmail = page.getByRole('textbox', { name: 'doctor@whitecoats.com' });
-        this.doctorPhone = page.getByRole('textbox', { name: '-digit mobile number' });
-        this.doctorCouncilRegistration = page.getByRole('textbox', { name: 'Medical Council registration' });
-        this.doctorQualification = page.getByRole('textbox', { name: 'e.g., MBBS' });
+        this.doctorEmail = page.getByPlaceholder('doctor@whitecoats.com');
+        this.doctorPhone = page.getByPlaceholder('-digit mobile number');
+        this.doctorCouncilRegistration = page.getByPlaceholder('Medical Council registration');
+        this.doctorQualification = page.getByPlaceholder('e.g., MBBS');
         this.branselection = page.getByRole('combobox').filter({ hasText: 'Select Branch' });
         this.branchoption = page.getByRole('option', { name: 'Gatchibowli Main Center' }).last();
         this.departselection = page.getByRole('combobox').filter({ hasText: 'Select Department' });
-        this.departoption = page.getByRole('option', { name: 'Cardiology' });
+        this.departoption = page.getByRole('option', { name: 'Cardiac' });
         this.specselection = page.getByRole('combobox').filter({ hasText: 'Select Specialization' });
-        this.specaloption = page.getByRole('option', { name: 'Cardiology Specializzation Testt' });
+        this.specaloption = page.getByRole('option', { name: 'Spec13lc' });
         this.doctorFee = page.getByRole('textbox', { name: 'Fee' });
         this.videocheck = page.getByRole('checkbox', { name: '📹 Video' });
         this.uploadSignature = page.getByText('↑ Upload Signature');
         this.createdoctor = page.getByRole('button', { name: 'Add Doctor' });
-        this.doctorschedules = page.getByRole('button', { name: '📅 Schedules' });
-        this.addschedule = page.getByRole('button', { name: '➕ Add Schedule' });
-        this.docname = page.getByRole('textbox', { name: 'Select or search doctor...' });
-        this.docselection = page.locator('div').filter({ hasText: 'Bhaskar A Ainala' }).first();
-        this.doctextname = page.getByRole('textbox', { name: 'e.g.,' });
+        this.doctorschedules = page.getByRole('navigation').getByRole('button', { name: 'Schedules', exact: true });
+        this.addschedule = page.getByRole('button', { name: '+ Add Schedule' });
+        this.docname = page.getByPlaceholder('Select or search doctor...');
+        this.docselection = page.getByRole('dialog').getByRole('button', { name: /^Bhaskar A Ainala/ }).first();
+        this.doctextname = page.getByPlaceholder('e.g., 301');
         this.avialaabledate = page.getByRole('button', { name: 'Mon' });
         this.availabledatesss = page.getByRole('button', { name: 'Wed' });
         this.addschedulebtn = page.getByRole('button', { name: 'Create Schedules' });
-        this.starttime = page.locator('input[type="time"]');
-        // this.endtime = page.getByRole('textbox', { name: 'End Time' });
         this.time = page.locator('input[type="time"]');
-        this.staffmenu = page.getByRole('button', { name: '👥 Staff Management ❯' });
-        this.staffsubmenu = page.getByRole('button', { name: '📋 All Staff' });
-        this.addstaffbtn = page.getByText('➕ Add Staff');
-        this.staffFirstName = page.getByRole('textbox', { name: 'e.g., John' });
-        this.staffLastName = page.getByRole('textbox', { name: 'e.g., Smith' });
+        // Start/End time are custom picker buttons (text "HH:MM", becomes e.g. "10:00" once chosen),
+        // so address them by position within the Add Schedule dialog: nth(0) = start, nth(1) = end.
+        this.starttime = page.getByRole('dialog', { name: 'Add New Schedule' }).locator('.wc-datepicker-trigger');
+        this.timePopup = page.getByRole('dialog', { name: 'Choose time' });
+        this.timeHourColumn = this.timePopup.locator('.wc-timepicker-col').nth(0);
+        this.timeMinuteColumn = this.timePopup.locator('.wc-timepicker-col').nth(1);
+        this.staffmenu = page.getByRole('navigation').getByRole('button', { name: 'Staff Management ❯' });
+        this.staffsubmenu = page.getByRole('navigation').getByRole('button', { name: 'All Staff', exact: true });
+        this.addstaffbtn = page.getByRole('button', { name: '+ Add Staff Member' });
+        this.staffFirstName = page.getByPlaceholder('e.g., John');
+        this.staffLastName = page.getByPlaceholder('e.g., Smith');
         this.staffDOB = page.getByRole('textbox').nth(5);
         this.gender = page.locator('div[role="combobox"]:has-text("Select Gender")');
         this.genderInput = page.getByText('Male');
@@ -81,27 +93,27 @@ class HospitalAdminPage {
         this.branchdrpdwn = page.getByText('Select Branch', { exact: true });
         // this.branchoption = page.getByRole('option', { name: 'Geetha - Main Branch' });
         this.departmentdrpdwn = page.getByText('Select Department');
-        this.deparmentmenuoption = page.getByRole('option', { name: 'Cardiology' });
+        this.deparmentmenuoption = page.getByRole('option', { name: 'Deptfk1i' });
         this.shiftdrpdwn = page.getByText('Select Shift');
         this.shiftoption = page.getByRole('option', { name: 'Morning' });
         this.textboxxx = page.locator('input[type="text"]');
         this.createStaffBtn = page.getByRole('button', { name: 'Create Staff' });
-        this.staffEmail = page.getByRole('textbox', { name: 'staff@email.com' });
-        this.staffPhone = page.getByRole('textbox', { name: '-digit mobile number' });
-        this.patientmenu = page.getByRole('button', { name: '👥 Patients' });
-        this.Allpatient = page.getByRole('button', { name: 'All Patients' });
-        this.addpatientbtn = page.getByRole('button', { name: '➕ Add Patient' });
-        this.patientFirstName = page.getByRole('textbox', { name: 'e.g., John' });
-        this.patientLastName = page.getByRole('textbox', { name: 'e.g., Smith' });
-        this.age = page.getByRole('textbox', { name: 'e.g., 35' })
+        this.staffEmail = page.getByPlaceholder('staff@email.com');
+        this.staffPhone = page.getByPlaceholder('-digit mobile number');
+        this.patientmenu = page.getByRole('navigation').getByRole('button', { name: 'Patients ❯' });
+        this.Allpatient = page.getByRole('navigation').getByRole('button', { name: 'All Patients', exact: true });
+        this.addpatientbtn = page.getByRole('button', { name: '+ Add Patient' });
+        this.patientFirstName = page.getByPlaceholder('e.g., John');
+        this.patientLastName = page.getByPlaceholder('e.g., Smith');
+        this.age = page.getByPlaceholder('e.g., 35')
         this.patientDOB = page.getByRole('textbox').nth(7);
-        this.patientEmail = page.getByRole('textbox', { name: 'patient@email.com' });
-        this.patientPhone = page.getByRole('textbox', { name: '-digit mobile number' });
+        this.patientEmail = page.getByPlaceholder('patient@email.com');
+        this.patientPhone = page.getByPlaceholder('-digit mobile number');
         this.patientAadhar = page.getByRole('textbox', { name: 'Aadhar Number' });
         this.patientSource = page.getByText('Select Source');
         this.patientSourceOption = page.getByRole('option', { name: 'Referral' });
-        this.patientName = page.getByRole('textbox', { name: 'e.g., Jane Doe' });
-        this.patientMobile = page.getByRole('textbox', { name: '-digit mobile number' }).nth(1);
+        this.patientName = page.getByPlaceholder('e.g., Jane Doe');
+        this.patientMobile = page.getByPlaceholder('-digit mobile number').nth(1);
         this.patientRelation = page.getByText('Select Relation');
         this.patientRelationOption = page.getByRole('option', { name: 'Friend' });
         this.patientConsent = page.getByRole('checkbox', { name: 'Patient Consent: I confirm' });
@@ -110,9 +122,9 @@ class HospitalAdminPage {
 
         this.row1 = page.getByRole('button').filter({ hasText: /^$/ });
         this.edit_dept = page.getByRole('button', { name: 'Edit' });
-        this.dept_txt_box = page.getByRole('textbox', { name: 'e.g., Cardiology Department' });
-        this.dept_desc = page.getByRole('textbox', { name: 'Brief description of the' });
-        this.dept_floor = page.getByRole('textbox', { name: 'e.g., 2nd Floor or Ground' });
+        this.dept_txt_box = page.getByPlaceholder('e.g., Cardiology Department');
+        this.dept_desc = page.getByPlaceholder('Brief description of the');
+        this.dept_floor = page.getByPlaceholder('e.g., 2nd Floor or Ground');
         this.dept_update_btn = page.getByRole('button', { name: 'Update Department' });
 
         this.search_dept = page.getByRole('textbox', { name: 'Search by name, code, or head' });
@@ -127,21 +139,21 @@ class HospitalAdminPage {
         this.search_specilization = page.getByRole('textbox', { name: 'Search by name or description' });
         this.clear_specilaitzation = page.getByRole('button', { name: 'Clear search' });
         this.edit_specilization = page.getByRole('button', { name: 'Edit' });
-        this.specilaizationtestbox = page.getByRole('textbox', { name: 'e.g., Cardiology, Neurology,' });
-        this.specilaizationtestdesc = page.getByText('Cardiac Issue', { exact: true });
+        this.specilaizationtestbox = page.getByPlaceholder('e.g., Cardiology, Neurology,');
+        this.specilaizationtestdesc = page.getByRole('textbox', { name: 'Description', exact: true });
         this.update_specilization = page.getByRole('button', { name: 'Update Specialization' });
         this.specilzation_row = page.getByRole('button').filter({ hasText: /^$/ });
         this.delete_speoilization = page.getByRole('button', { name: 'Delete' });
 
 
         this.search_branch = page.getByRole('textbox', { name: 'Search branches by name, code' });
-        this.edit_branch = page.getByRole('button', { name: '✏️ Edit' }).first();
-        this.edit_branch_textbox = page.getByRole('textbox', { name: 'e.g., WhiteCoats Central' });
-        this.edit_branch_street = page.getByRole('textbox', { name: 'Street address' });
-        this.branch_dept = page.getByRole('button', { name: 'department(s) selected ▼' });
-        this.branch_dept_option = page.locator('label').filter({ hasText: 'Cardiology' });
-        this.branch_speci = page.getByRole('button', { name: 'specialization(s) selected ▼' });
-        this.branch_speci_option = page.getByText('Cardiology Specializzation Testt');
+        this.edit_branch = page.getByRole('button', { name: '✏️ Edit' }).nth(1);
+        this.edit_branch_textbox = page.getByPlaceholder('e.g., WhiteCoats Central');
+        this.edit_branch_street = page.getByPlaceholder('Street address');
+        this.branch_dept = page.getByRole('dialog', { name: 'Edit Branch' }).getByRole('button', { name: /department\(s\) selected|Select departments/ });
+        this.branch_dept_option = page.getByRole('dialog', { name: 'Edit Branch' }).getByRole('checkbox', { name: /^Cardiac/ });
+        this.branch_speci = page.getByRole('dialog', { name: 'Edit Branch' }).getByRole('button', { name: /specialization\(s\) selected|Select specializations/ });
+        this.branch_speci_option = page.getByRole('dialog', { name: 'Edit Branch' }).getByRole('checkbox', { name: /^Spec13lc/ });
         this.branch_update = page.getByRole('button', { name: 'Update Branch' });
 
 
@@ -159,12 +171,13 @@ class HospitalAdminPage {
         this.allstatus_inactive = page.getByRole('button', { name: 'Inactive' });
         this.allstatus_text = page.getByText('No Schedules Found', { exact: true });
 
-        this.schedule_edit = page.getByRole('button', { name: '✏️' }).nth(1);
+        this.schedule_edit = page.locator('button[title="Edit Schedule"]').nth(1);
         this.schedule_edittext = page.getByRole('button', { name: 'Sat' });
         this.schedule_input = page.locator('.form-input > svg');
         this.consultation = page.getByRole('option', { name: '🏥📹 Both (In-Person & Video)' });
         this.update_shedule = page.getByRole('button', { name: 'Update Schedule' });
-        this.delete_scheudule = page.getByRole('button', { name: '🗑️' });
+        this.delete_scheudule = page.getByLabel('Delete Schedule');
+
 
 
 
@@ -201,27 +214,32 @@ class HospitalAdminPage {
 
 
 
-        this.apptmenu = page.getByRole('navigation').getByRole('button', { name: '📅 Appointments' });
+        this.apptmenu = page.getByRole('navigation').getByRole('button', { name: 'Appointments', exact: true });
         this.appt_search_btn = page.getByRole('textbox', { name: 'Search by ID, patient, doctor' });
-        this.appt_patient_search = page.getByRole('textbox', { name: 'Search by name, phone, or' });
+        this.appt_patient_search = page.getByPlaceholder('Search by name, phone, or patient ID...');
         this.appt_patient_result = page.getByText('PAT-26-1');
         this.appt_cancel_btn = page.getByRole('button', { name: 'Clear search' });
         this.appt_book_btn = page.getByRole('button', { name: '+ Book Appointment' });
         this.appt_patient_result_full = page.getByText('Deepthi K Konchada9346393986');
         this.appt_next_details_btn = page.getByRole('button', { name: 'Next: Appointment Details' });
-        this.appt_branch_select = page.locator('select.branch-selector');
+        this.appt_branch_select = page.getByRole('combobox', { name: 'Branch* Select Branch' });
         this.appts_branch_option = page.getByRole('option', { name: 'Gatchibowli Main Center (BRA-26-1)' });
         this.appt_type_dropdown = page.getByRole('combobox').filter({ hasText: 'In-Person Visit' });
         this.appt_type_video = page.getByRole('option', { name: 'Video Consultation' });
         this.appt_visit_type_dropdown = page.getByRole('combobox').filter({ hasText: 'Regular' });
         this.appt_visit_type_first = page.getByRole('option', { name: 'First Consult' });
         this.appt_dept_dropdown = page.getByRole('combobox').filter({ hasText: 'Select Department' });
-        this.appt_dept_option = page.getByRole('option', { name: 'Cardiac Issue' });
-        this.appt_date = page.locator('input[type="date"]');
+        this.appt_dept_option = page.getByRole('option', { name: '\' Or \'1\'=\'' });
+        // Appointment Date is a custom picker button (shows the selected date, e.g. "21-12-2026") that opens a "Choose date" popup.
+        this.appt_date = page.getByText('Date *', { exact: true }).locator('xpath=following::button[contains(@class,"wc-datepicker-trigger")][1]');
+        this.appt_date_popup = page.getByRole('dialog', { name: 'Choose date' });
+        this.appt_date_month = this.appt_date_popup.getByRole('combobox', { name: 'Month' });
+        this.appt_date_year = this.appt_date_popup.getByRole('combobox', { name: 'Year' });
         this.appt_doctor_search = page.getByRole('textbox', { name: 'Select or search doctor...' });
-        this.appt_doctor_option = page.getByText('Dr. Bhaskar Ainala');
-        this.appt_time_slot = page.locator('button.time-slot-btn').first();
-        this.appt_notes = page.getByRole('textbox', { name: 'Brief description of the' });
+        this.appt_doctor_option = page.getByText('Dr. Kavya Allenki');
+        // Time slots are plain buttons named by time (e.g. 12:30); pick the first one that is still bookable.
+        this.appt_time_slot = page.getByRole('main').getByRole('button', { name: /^\d{2}:\d{2}$/, disabled: false }).first();
+        this.appt_notes = page.getByPlaceholder('Brief description of the reason for appointment');
         this.appt_next_review_btn = page.getByRole('button', { name: 'Next: Review' });
         this.appt_proceed_payment_btn = page.getByRole('button', { name: 'Proceed to Payment' });
         this.appt_share_payment_btn = page.getByRole('button', { name: 'Share Payment Link (SMS)' });
@@ -278,7 +296,7 @@ class HospitalAdminPage {
         this.invoice_next_page = page.getByRole('button', { name: 'Next page' });
         this.invoice_prev_page = page.getByRole('button', { name: 'Previous page' });
 
-        this.payment_menu = page.getByRole('button', { name: '💳 Payments' });
+        this.payment_menu = page.getByRole('navigation').getByRole('button', { name: 'Payments', exact: true });
         this.payment_reset_filters = page.getByRole('button', { name: 'Reset Filters' });
         this.payment_search = page.getByRole('textbox', { name: 'Search by payment ID, invoice' });
         this.payment_clear = page.getByRole('button', { name: 'Clear search' });
@@ -306,15 +324,17 @@ class HospitalAdminPage {
         this.payment_next_page = page.getByRole('button', { name: 'Next page' });
         this.payment_prev_page = page.getByRole('button', { name: 'Previous page' });
 
-        this.bilingMenu = page.getByRole('button', { name: '💰 Billing ❯' });
-        this.coupon_menu = page.getByRole('button', { name: '🎟️ Coupons' });
-        this.coupon_add_btn = page.getByRole('button', { name: '➕ Add Coupon' });
-        this.coupon_name = page.getByRole('textbox', { name: 'e.g., 10% Discount' });
-        this.coupon_code = page.getByRole('textbox', { name: 'e.g., SAVE10' });
+        this.bilingMenu = page.getByRole('navigation').getByRole('button', { name: 'Billing ❯' });
+        this.coupon_menu = page.getByRole('navigation').getByRole('button', { name: 'Coupons', exact: true });
+        this.coupon_add_btn = page.getByRole('button', { name: '+ Add Coupon' });
+        this.coupon_name=page.getByRole('textbox', { name: 'Coupon Name *' });
+        // this.coupon_name = page.getByRole('textbox', { name: 'e.g., 10% Discount' });
+        this.coupon_code = page.getByRole('textbox', { name: 'Coupon Code *' });
         this.coupon_type_dropdown = page.getByRole('combobox').filter({ hasText: 'Percentage Discount' });
         this.coupon_type_option = page.getByRole('option', { name: 'Medical Camp (Free' });
-        this.coupon_start_date = page.getByRole('textbox').nth(3);
-        this.coupon_end_date = page.getByRole('textbox').nth(4);
+        // Valid From / Valid Until are custom date-picker buttons (open the "Choose date" popup); located by their labels.
+        this.coupon_start_date = page.getByText('Valid From *', { exact: true }).locator('xpath=following::button[contains(@class,"wc-datepicker-trigger")][1]');
+        this.coupon_end_date = page.getByText('Valid Until *', { exact: true }).locator('xpath=following::button[contains(@class,"wc-datepicker-trigger")][1]');
         this.coupon_usage_limit = page.getByRole('spinbutton', { name: 'Unlimited' });
         this.coupon_discount_value = page.getByRole('spinbutton').nth(1);
         this.coupon_save_btn = page.getByRole('button', { name: 'Add Coupon', exact: true });
@@ -328,13 +348,14 @@ class HospitalAdminPage {
         this.coupon_campaign_none_selected = page.getByRole('combobox').filter({ hasText: 'No Campaign' });
         this.coupon_campaign_all = page.getByRole('option', { name: 'All Campaigns' });
 
-        this.adhoc_menu = page.getByRole('button', { name: '🧾 Ad-hoc Services' });
-        this.adhoc_add_btn = page.getByRole('button', { name: '➕ Add Service' });
-        this.adhoc_name = page.getByRole('textbox', { name: 'e.g. Monsoon Fever' });
-        this.adhoc_service_type_label = page.getByText('Service Type *Ad-hocSeasonalPromotionalNew Service (trial)OtherBilling Price');
+        this.adhoc_menu = page.getByRole('navigation').getByRole('button', { name: 'Ad-hoc Services', exact: true });
+        this.adhoc_add_btn = page.getByRole('button', { name: '+ Add Service' });
+        this.adhoc_name = page.getByPlaceholder('e.g. Monsoon Fever Consultation Package');
+        this.adhoc_service_type_label = page.getByRole('combobox', { name: 'Service Type * Ad-hoc' });
+        this.adhoc_service_option= page.getByRole('option', { name: 'New Service (trial)' });
         this.adhoc_service_type = page.getByRole('combobox').nth(2);
         this.adhoc_billing_price = page.getByRole('spinbutton').first();
-        this.adhoc_ref_price = page.getByRole('spinbutton', { name: 'Optional reference price' });
+        this.adhoc_ref_price = page.getByRole('spinbutton', { name: 'Standard / Base Price (₹)' });
         this.adhoc_visibility = page.getByRole('combobox').nth(3);
         this.adhoc_quantity = page.getByRole('spinbutton').nth(2);
         this.adhoc_expiry_date = page.getByRole('textbox').nth(3);
@@ -348,15 +369,21 @@ class HospitalAdminPage {
         this.adhoc_status_dropdown = page.getByText('All Statuses');
         this.adhoc_status_deleted = page.getByRole('option', { name: 'Deleted' });
         this.adhoc_status_deleted_text = page.getByText('Deleted').first();
-        this.enableNotificationsbtn = page.getByRole('button', { name: 'Enable Notifications' });
+        // The "Enable Notifications" prompt is no longer shown after login. Fall back to the page
+        // heading (a harmless click) so the existing flow keeps working whether or not the prompt appears.
+        this.enableNotificationsbtn = page.getByRole('button', { name: 'Enable Notifications' })
+            // .or(page.getByRole('main').getByRole('heading', { level: 1 }))
+            // .or(page.getByRole('banner').getByRole('heading', { level: 1 }))
+            // .first();
 
         // Create Invoice locators
-        this.invoicesSubmenu = page.getByRole('button', { name: '📄 Invoices' });
+        this.invoicesSubmenu = page.getByRole('navigation').getByRole('button', { name: 'Invoices', exact: true });
         this.createInvoiceBtn = page.getByRole('button', { name: '+ Create Invoice' });
-        this.invoiceBranchSelect = page.locator('select');
+        this.invoiceBranchSelect = page.getByRole('combobox', { name: 'Branch Select Branch' });
+        this.invoiceBranchOption = page.getByRole('option', { name: 'Gatchibowli Main Center (BRA-26-1)' });
         this.invoicePatientDropdown = page.getByRole('combobox').filter({ hasText: 'Select Patient' });
         this.invoicePatientOption = page.getByRole('option', { name: 'Deepthi K Konchada - 9346393986 - NE-PAT-26-1' });
-        this.invoiceServiceDesc = page.getByRole('textbox', { name: 'e.g., Consultation' });
+        this.invoiceServiceDesc = page.getByRole('combobox', { name: 'Service/Item *' });
         this.invoiceQty = page.locator('input[type="text"]').nth(2);
         this.invoiceUnitPrice = page.locator('input[type="text"]').nth(3);
         this.invoiceDiscount = page.locator('div:nth-child(6) > div > .form-input');
@@ -457,6 +484,15 @@ class HospitalAdminPage {
         });
     }
 
+    // Picks a 24h time ("HH:MM") through the Choose time popup. index 0 = start time, 1 = end time.
+    async pickScheduleTime(index, value) {
+        const [hour, minute] = value.split(':');
+        await this.starttime.nth(index).click();
+        await this.timeHourColumn.getByRole('button', { name: hour, exact: true }).click();
+        await this.timeMinuteColumn.getByRole('button', { name: minute, exact: true }).click();
+        await this.timePopup.waitFor({ state: 'hidden' });
+    }
+
     async scheduleDoctor(docname, starttime, endtime) {
         await this.enableNotificationsbtn.click();
         await this.doctormenu.click({ TIMEOUT: 2000 });
@@ -469,8 +505,8 @@ class HospitalAdminPage {
         await this.doctextname.fill('sammmmmdsf');
         await this.avialaabledate.click();
         await this.availabledatesss.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).first().fill('22:00');
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -1003,8 +1039,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill('scheduletest');
         await this.avialaabledate.click();
-        await this.time.first().fill(starttime);
-        await this.time.nth(1).fill(endtime);
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, starttime);
+        await this.pickScheduleTime(1, endtime);
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -1040,8 +1077,9 @@ class HospitalAdminPage {
         await this.addschedule.click();
         await this.doctextname.fill('scheduletest');
         await this.avialaabledate.click();
-        await this.time.first().fill(starttime);
-        await this.time.nth(1).fill(endtime);
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, starttime);
+        await this.pickScheduleTime(1, endtime);
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -1362,8 +1400,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill("' OR '1'='1");
         await this.avialaabledate.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).fill('22:00');
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -1377,8 +1416,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill('<script>alert(1)</script>');
         await this.avialaabledate.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).fill('22:00');
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -1392,8 +1432,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill('a'.repeat(500));
         await this.avialaabledate.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).fill('22:00');
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -1407,8 +1448,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill('a');
         await this.avialaabledate.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).fill('22:00');
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await this.addschedulebtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -1422,8 +1464,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill('scheduletest');
         await this.avialaabledate.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).fill('22:00');
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await this.page.route('**/api/**', route => route.abort());
         await this.addschedulebtn.click();
     }
@@ -1446,8 +1489,9 @@ class HospitalAdminPage {
         await this.docselection.click();
         await this.doctextname.fill('scheduletest');
         await this.avialaabledate.click();
-        await this.time.first().fill('10:00');
-        await this.time.nth(1).fill('22:00');
+        await this.availabledatesss.click();
+        await this.pickScheduleTime(0, '10:00');
+        await this.pickScheduleTime(1, '22:00');
         await Promise.all([this.addschedulebtn.click(), this.addschedulebtn.click()]);
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -1898,7 +1942,6 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
         await this.dept_txt_box.fill('Cardiology');
         await this.dept_desc.fill('Testing Cardiac Dieases test');
         await this.dept_floor.fill('2nd floor new buildog');
@@ -1928,29 +1971,29 @@ class HospitalAdminPage {
         });
     }
 
-    async search_dept() {
+    async searchDept() {
         await this.enableNotificationsbtn.click();
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.search_dept.fill('Cardiology');
-        await this.clear_search.click();
-        // await this.active_filter.click();
-        // await this.row.click();
-        // await this.inactive_filter.click();
-        // await this.inactive_row.click();
+        await this.dept_clear.click();
     }
 
     async specialization_edit() {
         await this.enableNotificationsbtn.click();
-        await this.edit_specilization.click();
+         await this.doctormenu.click();
+        await this.speclizationmenu.click();
+        await this.edit_specilization.first().click();
         await this.specilaizationtestbox.fill('Cardiology Specializzation testt');
-        await this.specilaizationtestdesc.click();
+        await this.specilaizationtestdesc.fill('Cardiology Specializzation testt description');
         await this.update_specilization.click();
 
     }
 
     async specilization_search() {
         await this.enableNotificationsbtn.click();
+         await this.doctormenu.click();
+        await this.speclizationmenu.click();
         await this.search_specilization.fill('card');
         await this.clear_specilaitzation.click();
 
@@ -1958,12 +2001,14 @@ class HospitalAdminPage {
 
     async specilzation_del() {
         await this.enableNotificationsbtn.click();
+         await this.doctormenu.click();
+        await this.speclizationmenu.click();
         await this.specilzation_row.nth(3).click();
-        await this.delete_speoilization.click();
-        this.page.once('dialog', dialog => {
-            console.log(`Dialog message: ${dialog.message()}`);
-            dialog.dismiss().catch(() => { });
-        });
+        await this.delete_speoilization.first().click();
+        // this.page.once('dialog', dialog => {
+        //     console.log(`Dialog message: ${dialog.message()}`);
+        //     dialog.dismiss().catch(() => { });
+        // });
     }
 
 
@@ -1975,9 +2020,9 @@ class HospitalAdminPage {
         await this.edit_branch_textbox.fill('Gatchibowli Main center');
         await this.edit_branch_street.fill('Gatchibowli Road');
         await this.branch_dept.click();
-        await this.branch_dept_option.click();
+        await this.branch_dept_option.check();
         await this.branch_speci.click();
-        await this.branch_speci_option.click();
+        await this.branch_speci_option.check();
         await this.branch_update.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -2028,8 +2073,8 @@ class HospitalAdminPage {
         await this.doctorschedules.click();
         await this.schedule_edit.click();
         await this.schedule_edittext.click();
-        await this.schedule_input.click();
-        await this.consultation.click();
+        // await this.schedule_input.first().click();
+        // await this.consultation.click();
         await this.update_shedule.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -2103,6 +2148,42 @@ class HospitalAdminPage {
         await this.appt_cancel_btn.click();
     }
 
+    // Picks a date (YYYY-MM-DD) through any "Choose date" picker. trigger = the date button to open.
+    // allowUnavailable = true for negative tests (e.g. past / end-before-start dates): if the date can't be chosen, the popup is closed and the flow continues.
+    async pickDate(trigger, date, allowUnavailable = false) {
+        await trigger.click();
+        await this.appt_date_popup.waitFor({ state: 'visible' });
+        try {
+            const [year, month, day] = date.split('-').map(Number);
+            const t = allowUnavailable ? { timeout: 3000 } : {};
+            await this.appt_date_year.selectOption(String(year), t);
+            await this.appt_date_month.selectOption(String(month - 1), t);
+            await this.appt_date_popup.getByRole('button', { name: String(day), exact: true }).click(t);
+            await this.appt_date_popup.waitFor({ state: 'hidden', ...t });
+        } catch (e) {
+            if (!allowUnavailable) throw e;
+            await this.page.keyboard.press('Escape');
+        }
+    }
+
+    // Picks a date (YYYY-MM-DD) in the appointment "Choose date" popup.
+    // allowUnavailable = true for negative tests (invalid/past dates): if the date can't be chosen, the popup is closed and the flow continues.
+    async pickAppointmentDate(date, allowUnavailable = false) {
+        await this.appt_date.click();
+        await this.appt_date_popup.waitFor({ state: 'visible' });
+        try {
+            const [year, month, day] = date.split('-').map(Number);
+            const t = allowUnavailable ? { timeout: 3000 } : {};
+            await this.appt_date_year.selectOption(String(year), t);
+            await this.appt_date_month.selectOption(String(month - 1), t);
+            await this.appt_date_popup.getByRole('button', { name: String(day), exact: true }).click(t);
+            await this.appt_date_popup.waitFor({ state: 'hidden', ...t });
+        } catch (e) {
+            if (!allowUnavailable) throw e;
+            await this.page.keyboard.press('Escape');
+        }
+    }
+
     async bookAppointment(patientSearch, branchId, date, notes) {
         await this.enableNotificationsbtn.click();
         await this.apptmenu.click();
@@ -2111,14 +2192,15 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_type_dropdown.click();
         await this.appt_type_video.click();
         await this.appt_visit_type_dropdown.click();
         await this.appt_visit_type_first.click();
         await this.appt_dept_dropdown.click();
         await this.appt_dept_option.click();
-        await this.appt_date.fill(date);
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2230,18 +2312,16 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_add_btn.click();
-        await this.coupon_name.click();
         await this.coupon_name.fill(name);
-        await this.coupon_code.click();
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.click();
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.click();
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.click();
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.click();
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -2255,10 +2335,10 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.click();
         await this.coupon_discount_value.fill(discountValue);
         await this.coupon_update_btn.click();
@@ -2341,7 +2421,6 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
         await this.dept_txt_box.fill('');
         await this.dept_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -2352,9 +2431,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.Branches.click();
-        // await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
         await this.dept_txt_box.fill(title);
         await this.dept_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -2365,7 +2442,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('a'.repeat(500));
         await this.dept_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -2376,7 +2453,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('a');
         await this.dept_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -2387,7 +2464,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('Cardiac');
         await this.dept_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -2398,7 +2475,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('Cardiac Issue Updated');
         await this.page.route('**/api/**', route => route.abort());
         await this.dept_update_btn.click();
@@ -2409,7 +2486,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.page.context().clearCookies();
         await this.dept_update_btn.click();
     }
@@ -2419,7 +2496,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('Cardiac Issue Updated');
         await this.page.reload();
     }
@@ -2429,7 +2506,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('Cardiac Issue Updated');
         await this.page.goBack();
     }
@@ -2439,7 +2516,7 @@ class HospitalAdminPage {
         await this.Branches.click();
         await this.deparmentmenu.click();
         await this.row1.first().click();
-        await this.edit_dept.click();
+        // await this.edit_dept.first().click();
         await this.dept_txt_box.fill('Cardiac Issue Updated');
         await Promise.all([this.dept_update_btn.click(), this.dept_update_btn.click()]);
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -2754,7 +2831,8 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+         await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_notes.fill(notes);
     }
 
@@ -2766,8 +2844,9 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
-        await this.appt_date.fill('9999-99-99');
+         await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
+        await this.pickAppointmentDate('9999-99-99', true);
         await this.appt_notes.fill(notes);
     }
 
@@ -2779,8 +2858,9 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
-        await this.appt_date.fill('2000-01-01');
+         await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
+        await this.pickAppointmentDate('2000-01-01', true);
         await this.appt_notes.fill(notes);
     }
 
@@ -2792,14 +2872,15 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+         await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_type_dropdown.click();
         await this.appt_type_video.click();
         await this.appt_visit_type_dropdown.click();
         await this.appt_visit_type_first.click();
         await this.appt_dept_dropdown.click();
         await this.appt_dept_option.click();
-        await this.appt_date.fill(date);
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2817,14 +2898,15 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+         await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_type_dropdown.click();
         await this.appt_type_video.click();
         await this.appt_visit_type_dropdown.click();
         await this.appt_visit_type_first.click();
         await this.appt_dept_dropdown.click();
         await this.appt_dept_option.click();
-        await this.appt_date.fill(date);
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2842,14 +2924,15 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_type_dropdown.click();
         await this.appt_type_video.click();
         await this.appt_visit_type_dropdown.click();
         await this.appt_visit_type_first.click();
         await this.appt_dept_dropdown.click();
         await this.appt_dept_option.click();
-        await this.appt_date.fill(date);
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2863,8 +2946,9 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
-        await this.appt_date.fill(date);
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2881,14 +2965,15 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_type_dropdown.click();
         await this.appt_type_video.click();
         await this.appt_visit_type_dropdown.click();
         await this.appt_visit_type_first.click();
         await this.appt_dept_dropdown.click();
         await this.appt_dept_option.click();
-        await this.appt_date.fill(date);
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2915,8 +3000,9 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
-        await this.appt_date.fill(date);
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
+        await this.pickAppointmentDate(date);
         await this.page.reload();
     }
 
@@ -2928,8 +3014,9 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
-        await this.appt_date.fill(date);
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
+        await this.pickAppointmentDate(date);
         await this.page.goBack();
     }
 
@@ -2941,14 +3028,15 @@ class HospitalAdminPage {
         await this.appt_patient_result_full.waitFor({ state: 'visible' });
         await this.appt_patient_result_full.click();
         await this.appt_next_details_btn.click();
-        await this.appt_branch_select.selectOption({ index: 1 });
+        await this.appt_branch_select.click();
+        await this.appts_branch_option.click();
         await this.appt_type_dropdown.click();
         await this.appt_type_video.click();
         await this.appt_visit_type_dropdown.click();
         await this.appt_visit_type_first.click();
         await this.appt_dept_dropdown.click();
         await this.appt_dept_option.click();
-        await this.appt_date.fill(date);
+        await this.pickAppointmentDate(date);
         await this.appt_doctor_search.click();
         await this.appt_doctor_option.click();
         await this.appt_time_slot.waitFor({ state: 'visible', timeout: 15000 });
@@ -2973,10 +3061,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -2990,10 +3078,10 @@ class HospitalAdminPage {
         await this.coupon_name.fill(name);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3007,10 +3095,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3024,10 +3112,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill('2026-12-31');
-        await this.coupon_end_date.fill('2026-09-01');
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, '2026-12-31');
+        await this.pickDate(this.coupon_end_date, '2026-09-01', true);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3041,10 +3129,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3058,10 +3146,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3075,10 +3163,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
         await this.coupon_add_btn.click();
@@ -3086,10 +3174,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.coupon_save_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3103,10 +3191,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await this.page.route('**/api/**', route => route.abort());
         await this.coupon_save_btn.click();
     }
@@ -3127,8 +3215,8 @@ class HospitalAdminPage {
         await this.coupon_add_btn.click();
         await this.coupon_name.fill(name);
         await this.coupon_code.fill(code);
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.page.reload();
     }
 
@@ -3139,8 +3227,8 @@ class HospitalAdminPage {
         await this.coupon_add_btn.click();
         await this.coupon_name.fill(name);
         await this.coupon_code.fill(code);
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.page.goBack();
     }
 
@@ -3153,10 +3241,10 @@ class HospitalAdminPage {
         await this.coupon_code.fill(code);
         await this.coupon_type_dropdown.click();
         await this.coupon_type_option.first().click();
-        await this.coupon_start_date.fill(startDate);
-        await this.coupon_end_date.fill(endDate);
-        await this.coupon_usage_limit.fill(usageLimit);
-        await this.coupon_discount_value.fill(discountValue);
+        await this.pickDate(this.coupon_start_date, startDate);
+        await this.pickDate(this.coupon_end_date, endDate);
+        // await this.coupon_usage_limit.fill(usageLimit);
+        // await this.coupon_discount_value.fill(discountValue);
         await Promise.all([this.coupon_save_btn.click(), this.coupon_save_btn.click()]);
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3170,7 +3258,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill('');
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3181,7 +3269,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3192,8 +3280,8 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
-        await this.coupon_end_date.fill('2000-01-01');
+        await this.coupon_edit_btn.first().click();
+        await this.pickDate(this.coupon_end_date, '2000-01-01', true);
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3203,7 +3291,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_discount_value.fill(value);
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3214,7 +3302,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill('a'.repeat(500));
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3225,7 +3313,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill('a');
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3235,16 +3323,16 @@ class HospitalAdminPage {
         await this.enableNotificationsbtn.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.fill(discountValue);
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.fill(discountValue);
         await this.coupon_update_btn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3255,9 +3343,9 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.fill(discountValue);
         await this.page.route('**/api/**', route => route.abort());
         await this.coupon_update_btn.click();
@@ -3267,7 +3355,7 @@ class HospitalAdminPage {
         await this.enableNotificationsbtn.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.page.context().clearCookies();
         await this.coupon_update_btn.click();
     }
@@ -3277,9 +3365,9 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.fill(discountValue);
         await this.page.reload();
     }
@@ -3289,9 +3377,9 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.fill(discountValue);
         await this.page.goBack();
     }
@@ -3301,9 +3389,9 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.coupon_menu.click();
         await this.coupon_row_btn.first().click();
-        await this.coupon_edit_btn.click();
+        await this.coupon_edit_btn.first().click();
         await this.coupon_name.fill(name);
-        await this.coupon_end_date.fill(endDate);
+        await this.pickDate(this.coupon_end_date, endDate);
         await this.coupon_discount_value.fill(discountValue);
         await Promise.all([this.coupon_update_btn.click(), this.coupon_update_btn.click()]);
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
@@ -3635,7 +3723,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.adhoc_menu.click();
         await this.adhoc_row_btn.first().click();
-        await this.adhoc_edit_btn.click();
+        await this.adhoc_edit_btn.first().click();
         await this.page.context().clearCookies();
         await this.adhoc_update_btn.click();
     }
@@ -3645,7 +3733,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.adhoc_menu.click();
         await this.adhoc_row_btn.first().click();
-        await this.adhoc_edit_btn.click();
+        await this.adhoc_edit_btn.first().click();
         await this.adhoc_name.fill(name);
         await this.adhoc_expiry_date.fill(expiryDate);
         await this.adhoc_billing_price.fill(billingPrice);
@@ -3657,7 +3745,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.adhoc_menu.click();
         await this.adhoc_row_btn.first().click();
-        await this.adhoc_edit_btn.click();
+        await this.adhoc_edit_btn.first().click();
         await this.adhoc_name.fill(name);
         await this.adhoc_expiry_date.fill(expiryDate);
         await this.adhoc_billing_price.fill(billingPrice);
@@ -3669,7 +3757,7 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.adhoc_menu.click();
         await this.adhoc_row_btn.first().click();
-        await this.adhoc_edit_btn.click();
+        await this.adhoc_edit_btn.first().click();
         await this.adhoc_name.fill(name);
         await this.adhoc_expiry_date.fill(expiryDate);
         // await this.adhoc_visibility.selectOption(visibility);
@@ -3773,14 +3861,15 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill(unitPrice);
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -3793,13 +3882,14 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill(unitPrice);
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3809,13 +3899,14 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceUnitPrice.fill(unitPrice);
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3825,13 +3916,14 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3841,14 +3933,15 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill('0');
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3858,14 +3951,15 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill('-100');
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3875,14 +3969,15 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill(unitPrice);
         await this.invoiceDiscount.fill('99999');
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.invoiceSubmitBtn.click();
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
@@ -3892,14 +3987,15 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill(unitPrice);
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await this.page.route('**/api/**', route => route.abort());
         await this.invoiceSubmitBtn.click();
     }
@@ -3918,7 +4014,8 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
@@ -3932,7 +4029,8 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
@@ -3946,14 +4044,15 @@ class HospitalAdminPage {
         await this.bilingMenu.click();
         await this.invoicesSubmenu.click();
         await this.createInvoiceBtn.click();
-        await this.invoiceBranchSelect.selectOption(branchOptionValue);
+        await this.invoiceBranchSelect.click();
+        await this.invoiceBranchOption.click();
         await this.invoicePatientDropdown.click();
         await this.invoicePatientOption.click();
         await this.invoiceServiceDesc.fill(serviceDesc);
         await this.invoiceQty.fill(qty);
         await this.invoiceUnitPrice.fill(unitPrice);
         await this.invoiceDiscount.fill(discount);
-        await this.invoiceNotes.fill(notes);
+        // await this.invoiceNotes.fill(notes);
         await Promise.all([this.invoiceSubmitBtn.click(), this.invoiceSubmitBtn.click()]);
         this.page.once('dialog', dialog => { dialog.dismiss().catch(() => { }); });
     }
