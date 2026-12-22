@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   test:
-    name: Execute Playwright Tests
+    name: Execute StaffDashboard Playwright Test
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -26,8 +26,6 @@ jobs:
       CI: 'true'
       BASE_URL: ${{ vars.BASE_URL || 'https://qa-growth-services2.whitecoats.com' }}
       TEST_DATA_DIR: test-data
-      MS_USERNAME: ${{ secrets.MS_USERNAME }}
-      MS_PASSWORD: ${{ secrets.MS_PASSWORD }}
 
     steps:
       # 1. Checkout source code
@@ -54,30 +52,7 @@ jobs:
           key: automation-data-${{ github.run_id }}
           restore-keys: automation-data-
 
-      # 5. Restore Microsoft authentication session
-      - name: Restore authentication session
-        env:
-          PLAYWRIGHT_AUTH_STATE: ${{ secrets.PLAYWRIGHT_AUTH_STATE }}
-        run: |
-          mkdir -p automation-data
-
-          if [ -z "$PLAYWRIGHT_AUTH_STATE" ]; then
-            echo "::error::PLAYWRIGHT_AUTH_STATE secret is missing."
-            exit 1
-          fi
-
-          printf '%s' "$PLAYWRIGHT_AUTH_STATE" |
-            tr -d '[:space:]' |
-            base64 --decode > automation-data/auth.json
-
-          if ! jq -e '.cookies and .origins' automation-data/auth.json > /dev/null; then
-            echo "::error::Invalid Playwright authentication state."
-            exit 1
-          fi
-
-          echo "Authentication session restored successfully."
-
-      # 6. Validate Azure service principal credentials
+      # 5. Validate Azure service principal credentials
       - name: Validate Azure credentials
         env:
           AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
@@ -101,13 +76,13 @@ jobs:
 
           echo "Azure credentials validated successfully."
 
-      # 7. Authenticate with Azure
+      # 6. Authenticate with Azure
       - name: Login to Azure
         uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      # 8. Verify environment variables and project files
+      # 7. Verify test environment
       - name: Verify test environment
         run: |
           echo "BASE_URL=$BASE_URL"
@@ -120,18 +95,11 @@ jobs:
           echo "Project files:"
           ls -la
 
-          echo "Test helper files:"
-          ls -la tests/helpers
+          echo "StaffDashboard spec:"
+          ls -l tests/StaffDashboard.spec.js
 
-          if [ -f automation-data/auth.json ]; then
-            echo "Authentication file found."
-          else
-            echo "::error::Authentication file is missing."
-            exit 1
-          fi
-
-      # 9. Execute tests using Azure Playwright Workspaces
-      - name: Run Playwright tests in headed mode
+      # 8. Execute only StaffDashboard.spec.js using Azure Playwright Workspaces
+      - name: Run StaffDashboard Playwright test
         env:
           RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
         run: |
@@ -142,11 +110,11 @@ jobs:
             exit 1
           fi
 
-          npx playwright test \
+          npx playwright test tests/StaffDashboard.spec.js \
             --config=playwright.service.config.js \
             --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
 
-      # 10. Save updated test data
+      # 9. Save updated test data
       - name: Save test data cache
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
@@ -156,16 +124,12 @@ jobs:
             !automation-data/auth.json
           key: automation-data-${{ github.run_id }}
 
-      # 11. Remove temporary authentication data
-      - name: Clean up authentication session
-        if: ${{ always() }}
-        run: rm -f automation-data/auth.json
-
-      # 12. Publish Playwright HTML report
+      # 10. Publish Playwright HTML report
       - name: Upload Playwright test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: playwright-report/
+          if-no-files-found: ignore
           retention-days: 30

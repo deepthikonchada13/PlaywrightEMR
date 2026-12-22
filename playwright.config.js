@@ -1,21 +1,16 @@
-// @ts-check
-const { defineConfig } = require('@playwright/test');
 
-module.exports = defineConfig({
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
   testDir: './tests',
-  testMatch: '**/StaffDashboard.spec.js',
-  workers: 5,
-  timeout: 100000,
 
-  reporter: [
-    ['html'],
-    ['allure-playwright', { outputFolder: 'allure-results' }]
-  ],
+  testMatch: '**/StaffDashboard.spec.js',
+
+  workers: 1,
 
   use: {
-    browserName: 'chromium',
+    headless: true,
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
     trace: 'retain-on-failure',
   },
 });
