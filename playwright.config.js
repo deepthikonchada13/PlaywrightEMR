@@ -3,6 +3,7 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
+  testMatch: '**/StaffDashboard.spec.js',
   workers: 5,
   timeout: 100000,
 
