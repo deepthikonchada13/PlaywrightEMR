@@ -28,7 +28,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Positive
-  test('AddPatient | Positive: patient registered successfully with all valid data @AddPatient', async ({ page }) => {
+  test('AddPatient | Positive: patient registered successfully with all valid data @smoke', async ({ page }) => {
     const { firstName, lastName, age, aadhar, phone, email, emergencyContact, emergencyPhone, symptoms, allergies, medication } = generateStaffPatientData();
     await new POManagers(page).StaffDashbaordPage().addPatient(firstName, lastName, age, aadhar, phone, email, emergencyContact, emergencyPhone, symptoms, allergies, medication);
   });
@@ -118,7 +118,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Positive
-  test('BookAppointment | Positive: appointment booked successfully with all valid data @appt', async ({ page }) => {
+  test('BookAppointment | Positive: appointment booked successfully with all valid data @smoke', async ({ page }) => {
     await new POManagers(page).StaffDashbaordPage().bookAppointment(SEARCH_TEXT, SEARCH_OPTION, TOMORROW, 'Follow up consultation', 'Dr. Referral', 'City Hospital');
   });
 
@@ -180,7 +180,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Positive
-  test('Reschedule | Positive: appointment rescheduled successfully with available slot @Reschedule', async ({ page }) => {
+  test('Reschedule | Positive: appointment rescheduled successfully with available slot @smoke', async ({ page }) => {
     await new POManagers(page).StaffDashbaordPage().Reschedule();
   });
 
@@ -224,7 +224,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // // Positive
-  test('Cancel | Positive: appointment cancelled successfully by staff @Cancel', async ({ page }) => {
+  test('Cancel | Positive: appointment cancelled successfully by staff @smoke', async ({ page }) => {
     await new POManagers(page).StaffDashbaordPage().Cancel();
   });
 
@@ -255,7 +255,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Positive
-  test('Followup | Positive: follow-up appointment booked successfully from follow-up menu @Followup', async ({ page }) => {
+  test('Followup | Positive: follow-up appointment booked successfully from follow-up menu @smoke', async ({ page }) => {
     await new POManagers(page).StaffDashbaordPage().Followup();
   });
 
@@ -276,7 +276,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Positive
-  test('Invoice | Positive: invoice created successfully with patient, date, service and amount @invoice', async ({ page }) => {
+  test('Invoice | Positive: invoice created successfully with patient, date, service and amount @smoke', async ({ page }) => {
     const { serviceType, amount, date } = generateInvoiceData();
     await new POManagers(page).StaffDashbaordPage().Createinvoice('Deep', date, serviceType, amount);
   });
@@ -360,7 +360,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // // ══════════════════════════════════════════════════════════════════════
 
   // // Empty values
-  test('ApptSearch | Negative: empty search field shows all appointments without filtering @apptsearch', async ({ page }) => {
+  test('ApptSearch | Negative: empty search field shows all appointments without filtering @smoke', async ({ page }) => {
     const sp = new POManagers(page).StaffDashbaordPage();
     await sp.apptSearchEmpty();
     await expect(page.getByRole('textbox', { name: 'Search patient name, phone,' })).toHaveValue('');
@@ -458,7 +458,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
     await expect(page).toHaveURL(/sunshine\.practiceplusservices\.com/);
   });
 
-  test('SearchAllPatients | Positive: search patient in all patients list with gender, status, blood group filters and pagination @searchallpatients', async ({ page }) => {
+  test('SearchAllPatients | Positive: search patient in all patients list with gender, status, blood group filters and pagination @smoke', async ({ page }) => {
     await new POManagers(page).StaffDashbaordPage().SearchPatientallpatientsPage('deept');
   });
 
@@ -471,7 +471,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Missing mandatory fields
-  test('PatientListSearch | Negative: empty search field shows full patient list without filtering @patientlistsearch', async ({ page }) => {
+  test('PatientListSearch | Negative: empty search field shows full patient list without filtering @smoke', async ({ page }) => {
     const sp = new POManagers(page).StaffDashbaordPage();
     await sp.patientListSearchEmpty();
     await expect(page.getByRole('textbox', { name: 'Search by name, phone, email' })).toHaveValue('');
@@ -574,7 +574,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Missing mandatory fields
-  test('BillingSearch | Negative: empty invoice search field shows all invoices without filtering @billingsearch', async ({ page }) => {
+  test('BillingSearch | Negative: empty invoice search field shows all invoices without filtering @smoke', async ({ page }) => {
     const sp = new POManagers(page).StaffDashbaordPage();
     await sp.billingInvoiceSearchEmpty();
     await expect(page.getByRole('textbox', { name: 'Search by invoice number,' })).toHaveValue('');
@@ -684,7 +684,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   });
 
   // Invalid data
-  test('Search | Negative: special characters in search returns no results @search', async ({ page }) => {
+  test('Search | Negative: special characters in search returns no results @smoke', async ({ page }) => {
     const staffPage = new POManagers(page).StaffDashbaordPage();
     await staffPage.searchWithInvalidData('!@#$%^&*()');
     await expect(page.getByText("No appointments found").or(page.locator('table tbody tr').first())).toBeVisible();
@@ -795,7 +795,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Invalid data - ABHA number
-  test('EditPatient | Negative: invalid ABHA number (non-numeric) is rejected on update @editpatient', async ({ page }) => {
+  test('EditPatient | Negative: invalid ABHA number (non-numeric) is rejected on update @smoke', async ({ page }) => {
     const sp = new POManagers(page).StaffDashbaordPage();
     await sp.editPatientWithInvalidAbha('ABCD@#1234567');
     // await expect(page.getByText(/invalid|abha|14.digit/i).or(page.getByRole('button', { name: 'Update Patient' }))).toBeVisible();

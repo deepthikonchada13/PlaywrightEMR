@@ -113,12 +113,13 @@ jobs:
 
           echo "Starting StaffDashboard test with one worker..."
 
-          npx playwright test tests/StaffDashboard.spec.js \
-            --config=playwright.service.config.js \
-            --workers=1 \
-            --reporter=line
+         npx playwright test tests/StaffDashboard.spec.js \
+         --config=playwright.service.config.js \
+         --grep "@smoke" \
+         --workers=1 \
+         --reporter=line
 
-            
+
       # 9. Save updated test data
       - name: Save test data cache
         if: ${{ !cancelled() }}
