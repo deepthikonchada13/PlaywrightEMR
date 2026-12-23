@@ -98,10 +98,11 @@ jobs:
           echo "StaffDashboard spec:"
           ls -l tests/StaffDashboard.spec.js
 
-      # 8. Execute only StaffDashboard.spec.js using Azure Playwright Workspaces
+        # 8. Execute StaffDashboard test using Azure Playwright Workspaces
       - name: Run StaffDashboard Playwright test
         env:
           RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
+          DEBUG: pw:api
         run: |
           export PLAYWRIGHT_SERVICE_URL="$(printf '%s' "$RAW_SERVICE_URL" | tr -d '[:space:]')"
 
@@ -110,10 +111,14 @@ jobs:
             exit 1
           fi
 
+          echo "Starting StaffDashboard test with one worker..."
+
           npx playwright test tests/StaffDashboard.spec.js \
             --config=playwright.service.config.js \
-            --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
+            --workers=1 \
+            --reporter=line
 
+            
       # 9. Save updated test data
       - name: Save test data cache
         if: ${{ !cancelled() }}
