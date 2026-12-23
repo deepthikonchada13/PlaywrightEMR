@@ -11,14 +11,14 @@ on:
       - master
   workflow_dispatch:
 
-# Avoid parallel executions because tests modify shared QA data.
+# Prevent parallel executions because tests modify shared QA data.
 concurrency:
   group: playwright-qa
   cancel-in-progress: false
 
 jobs:
   test:
-    name: Execute StaffDashboard Playwright Test
+    name: Execute StaffDashboard Smoke Tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -98,8 +98,8 @@ jobs:
           echo "StaffDashboard spec:"
           ls -l tests/StaffDashboard.spec.js
 
-        # 8. Execute StaffDashboard test using Azure Playwright Workspaces
-      - name: Run StaffDashboard Playwright test
+      # 8. Execute only smoke tests using Azure Playwright Workspaces
+      - name: Run StaffDashboard Smoke Tests
         env:
           RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
           DEBUG: pw:api
@@ -111,14 +111,13 @@ jobs:
             exit 1
           fi
 
-          echo "Starting StaffDashboard test with one worker..."
+          echo "Starting StaffDashboard smoke tests with one worker..."
 
-         npx playwright test tests/StaffDashboard.spec.js \
-         --config=playwright.service.config.js \
-         --grep "@smoke" \
-         --workers=1 \
-         --reporter=line
-
+          npx playwright test tests/StaffDashboard.spec.js \
+            --config=playwright.service.config.js \
+            --grep "@smoke" \
+            --workers=1 \
+            --reporter=line
 
       # 9. Save updated test data
       - name: Save test data cache
