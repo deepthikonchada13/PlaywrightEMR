@@ -44,7 +44,9 @@ class StaffDashbaordPage {
         // this.consultiontype = page.getByRole('combobox').filter({ hasText: 'In-Person Visit' });
         // this.consultiontypeoff = page.getByRole('option', { name: 'Video Consultation' });
         // this.regularoption = page.getByRole('combobox').filter({ hasText: 'Regular' });
-        this.department = page.getByRole('combobox').filter({ hasText: 'Select Department' });
+        // Name-based locator stays valid both before ("Department * Select Department") and after
+        // ("Department * Cardiology") a selection, unlike a hasText('Select Department') filter.
+        this.department = page.getByRole('combobox', { name: /Department/ });
         this.departmentOption = page.getByRole('option', { name: 'Cardiology' });
         this.specializationdoctor = page.getByRole('combobox').filter({ hasText: 'All Specializations' });
         this.specializationoption = page.getByRole('option', { name: 'Cardiology Specializzation Testt' });
@@ -72,8 +74,8 @@ class StaffDashbaordPage {
         this.doctorname = page.getByPlaceholder('Doctor\'s name');
         this.hospitalname = page.getByPlaceholder('Hospital name');
         this.reviewbtn = page.getByRole('button', { name: 'Next: Review' });
-        this.proceedbtn = page.getByRole('button', { name: 'Proceed to Payment' });
-        this.payment = page.getByRole('button', { name: 'Pay on Visit' });
+        this.proceedbtn = page.getByRole('button', { name: /Proceed/i }).first();
+        this.payment = page.getByRole('button', { name: /Pay on Visit|^Pay$/i }).first();
 
         this.Reschedulebtn = page.locator('button.nav-item').filter({ hasText: '🔄Reschedule' });
         this.resbtn = page.getByRole('button', { name: 'Reschedule', exact: true });
@@ -175,29 +177,66 @@ class StaffDashbaordPage {
         } catch (_) { }
     }
 
-    // Opens a custom combobox and picks an option. Retries once (some dropdowns render their
-    // listbox only on a second click) and can fall back to any selectable option so smoke flows
-    // never stall when an option's exact label drifts.
+    // Opens a custom combobox and picks an option from the popup listbox that belongs to it,
+    // then verifies the combobox text changed to a real selection. Resolving the popup by
+    // "last listbox in the DOM" clicks options of unrelated dropdowns, which is why Department
+    // stayed on its placeholder in CI. A keyboard fallback (ArrowDown+Enter) covers components
+    // that commit keyboard input more reliably than option clicks.
     async chooseOption(dropdown, matcher, { allowAny = false } = {}) {
-        const option = this.page.getByRole('option', matcher).first();
-        for (let attempt = 0; attempt < 2; attempt++) {
-            await dropdown.first().click();
-            try {
-                await option.waitFor({ state: 'visible', timeout: 8000 });
-                await option.click();
-                return;
-            } catch (_) {
+        const box = dropdown.first();
+        const readText = async () => (await box.innerText().catch(() => '')).trim();
+        const selectedEnough = (txt) => txt && !/^(select|all|choose)/i.test(txt);
+        const findPopup = async () => {
+            const boxes = this.page.getByRole('listbox');
+            const total = await boxes.count().catch(() => 0);
+            let firstVisible = null;
+            let matching = null;
+            for (let i = 0; i < total; i++) {
+                const lb = boxes.nth(i);
+                if (!(await lb.isVisible().catch(() => false))) continue;
+                if (!firstVisible) firstVisible = lb;
+                if (await lb.getByRole('option', matcher).first().count().catch(() => 0)) matching = lb;
+            }
+            return matching || firstVisible;
+        };
+        let lastOptions = '';
+        for (let attempt = 0; attempt < 3; attempt++) {
+            const before = await readText();
+            await box.click();
+            let listbox = null;
+            for (let wait = 0; wait < 16 && !listbox; wait++) {
+                listbox = await findPopup();
+                if (!listbox) await this.page.waitForTimeout(500);
+            }
+            if (!listbox) { await this.page.keyboard.press('Escape').catch(() => { }); continue; }
+            let option = listbox.getByRole('option', matcher).first();
+            if (!(await option.count())) {
+                if (!allowAny) {
+                    lastOptions = (await listbox.getByRole('option').allInnerTexts().catch(() => [])).join(' | ');
+                    await this.page.keyboard.press('Escape').catch(() => { });
+                    continue;
+                }
+                option = listbox.getByRole('option').first();
+            }
+            await option.scrollIntoViewIfNeeded().catch(() => { });
+            await option.click({ timeout: 5000 }).catch(async () => {
+                await option.dispatchEvent('click').catch(() => { });
+            });
+            await this.page.waitForTimeout(600);
+            if (await listbox.isVisible().catch(() => false)) {
                 await this.page.keyboard.press('Escape').catch(() => { });
             }
+            let now = await readText();
+            if (selectedEnough(now) && now !== before) return;
+            // Keyboard fallback: reopen and commit the highlighted option directly.
+            await box.click();
+            await this.page.keyboard.press('ArrowDown').catch(() => { });
+            await this.page.keyboard.press('Enter').catch(() => { });
+            await this.page.waitForTimeout(600);
+            now = await readText();
+            if (selectedEnough(now)) return;
         }
-        if (allowAny) {
-            await dropdown.first().click();
-            const any = this.page.getByRole('option').first();
-            await any.waitFor({ state: 'visible', timeout: 8000 });
-            await any.click();
-            return;
-        }
-        throw new Error('Option not found: ' + JSON.stringify(matcher));
+        throw new Error('Combobox option not selected: ' + JSON.stringify(matcher) + (lastOptions ? ' — listbox offered: ' + lastOptions : ''));
     }
 
     // Clicks the first enabled time-slot button (reschedule / follow-up screens). Matches any
@@ -207,6 +246,47 @@ class StaffDashbaordPage {
         const slot = this.page.locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first();
         await slot.waitFor({ state: 'visible', timeout: 15000 });
         await slot.click();
+    }
+
+    // Doctor availability depends on the chosen Department: with some departments the app renders
+    // "No doctors available" instead of the doctor textbox. Fill the date first, then try each
+    // department (cardiology-looking ones first) until the doctor control actually appears.
+    async selectDepartmentWithDoctors(preferredMatcher) {
+        await this.department.first().click();
+        const listbox = this.page.getByRole('listbox').filter({ has: this.page.getByRole('option') }).first();
+        await listbox.waitFor({ state: 'visible', timeout: 8000 });
+        const names = (await listbox.getByRole('option').allInnerTexts().catch(() => []))
+            .map((t) => t.trim()).filter(Boolean);
+        await this.page.keyboard.press('Escape').catch(() => { });
+        const ordered = [
+            ...names.filter((n) => /cardio/i.test(n)),
+            ...names.filter((n) => !/cardio/i.test(n)),
+        ];
+        for (const name of ordered) {
+            await this.chooseOption(this.department, { name: name, exact: true }, { allowAny: true });
+            // Placeholder cleared AND doctor control present (textbox, not the "No doctors" text).
+            const deptText = (await this.department.first().innerText().catch(() => '')).trim();
+            const doctorPresent = await this.doctor.first().isVisible().catch(() => false);
+            const noneText = await this.page.getByText(/No doctors available/i).count().catch(() => 0);
+            if (deptText && !/^(select|all|choose)/i.test(deptText) && doctorPresent && !noneText) return;
+        }
+        throw new Error('No department yields an available doctor for the selected date/type. Departments seen: ' + names.join(' | '));
+    }
+
+    // Picks the doctor from the searchable textbox: prefer Bhaskar, otherwise the first listed option.
+    async pickDoctor() {
+        await this.doctor.first().click();
+        const preferred = this.doctoroption.first();
+        try {
+            await preferred.waitFor({ state: 'visible', timeout: 6000 });
+            await preferred.click();
+            return;
+        } catch (_) { }
+        const popup = this.page.getByRole('listbox').filter({ has: this.page.getByRole('option') }).first();
+        await popup.waitFor({ state: 'visible', timeout: 6000 }).catch(() => { });
+        const any = popup.getByRole('option').first();
+        await any.scrollIntoViewIfNeeded().catch(() => { });
+        await any.click({ timeout: 5000 }).catch(async () => { await any.dispatchEvent('click').catch(() => { }); });
     }
 
     async addPatient(PName, Plname, age, addhar, phnum, email, econtact, eph, syptoms, allergies, medication) {
@@ -244,19 +324,24 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).first().click();
         await this.next.click();
-        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
+        // Date first so doctor availability recomputes, then a department that actually has doctors.
+        await this.fillDate(date);
+        await this.selectDepartmentWithDoctors({ name: /cardio/i });
         // await this.specializationdoctor.click();
         // await this.specializationoption.click();
-        await this.fillDate(date);
-        await this.doctor.click();
-        await this.doctoroption.click();
+        await this.pickDoctor();
         await this.pickTimeSlot();
         await this.desc.fill(description);
         await this.referral.click();
         await this.doctorname.fill(doctorName);
         await this.hospitalname.fill(hospitalName);
         await this.reviewbtn.click();
+        // Wait for the review step to actually render before looking for payment actions;
+        // clicking through too early is what left the old run hunting a nonexistent button.
+        await this.page.getByRole('heading', { name: /review|confirm/i }).first().waitFor({ state: 'visible', timeout: 15000 });
+        await this.proceedbtn.waitFor({ state: 'visible', timeout: 15000 });
         await this.proceedbtn.click();
+        await this.payment.waitFor({ state: 'visible', timeout: 15000 });
         await this.payment.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -274,10 +359,9 @@ class StaffDashbaordPage {
         await this.next.click();
         await this.consultiontype.click();
         await this.consultiontypeVideo.click();
-        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
         await this.fillDate(date);
-        await this.doctor.click();
-        await this.doctoroption.click();
+        await this.selectDepartmentWithDoctors({ name: /cardio/i });
+        await this.pickDoctor();
     }
 
     async Reschedule() {
@@ -433,9 +517,7 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).click();
         await this.next.click();
-        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
-        await this.specializationdoctor.click();
-        // await this.specializationoption.click();
+        await this.selectDepartmentWithDoctors({ name: /cardio/i });
         // Skip date selection — verify form blocks submission without a date
         await expect(this.reviewbtn).toBeDisabled();
         this.page.once('dialog', dialog => {
@@ -451,12 +533,9 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).click();
         await this.next.click();
-        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
-        await this.specializationdoctor.click();
-        // await this.specializationoption.click();
         await this.fillDate(date);
-        await this.doctor.click();
-        await this.doctoroption.click();
+        await this.selectDepartmentWithDoctors({ name: /cardio/i });
+        await this.pickDoctor();
         await expect(this.reviewbtn).toBeDisabled();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -471,11 +550,9 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).click();
         await this.next.click();
-        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
-        await this.specializationdoctor.click();
         await this.fillDate(date);
-        await this.doctor.click();
-        await this.doctoroption.click();
+        await this.selectDepartmentWithDoctors({ name: /cardio/i });
+        await this.pickDoctor();
         await expect(this.reviewbtn).toBeDisabled();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -523,7 +600,7 @@ class StaffDashbaordPage {
         await this.customrange.click();
         await this.customrangeoption.click();
         await this.alldocdrpdwn.click();
-        await this.doctoroption.click();
+        await this.docoption.click();
         await this.pagenation.click();
         await this.pagenation2.click();
         await this.pagenationnext.click();
