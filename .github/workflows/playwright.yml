@@ -102,7 +102,6 @@ jobs:
       - name: Run StaffDashboard Smoke Tests
         env:
           RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
-          DEBUG: pw:api
         run: |
           export PLAYWRIGHT_SERVICE_URL="$(printf '%s' "$RAW_SERVICE_URL" | tr -d '[:space:]')"
 

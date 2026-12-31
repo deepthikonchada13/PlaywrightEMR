@@ -4,16 +4,23 @@ const { generateStaffPatientData, generateInvoiceData } = require('../testData/t
 
 const SEARCH_TEXT = 'deep';
 const SEARCH_OPTION = 'Deepthi K Konchada9346393986  • NE-PAT-26-1';
-const TOMORROW = new Date(Date.now() + 86400000).toISOString().split('T')[0];
-const PAST_DATE = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-
-function getNextSunday() {
-  const d = new Date();
-  const daysUntilSunday = (7 - d.getDay()) % 7 || 7;
-  d.setDate(d.getDate() + daysUntilSunday);
-  return d.toISOString().split('T')[0];
+// Dates must be computed in the app's timezone (Asia/Kolkata); CI runners are UTC and would
+// otherwise produce dates the appointment date picker rejects.
+const IST_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' });
+function istDate(daysAhead = 0) {
+    return IST_DATE.format(new Date(Date.now() + daysAhead * 86400000));
 }
-const SUNDAY = getNextSunday();
+function nextIstSunday() {
+    const [y, m, d] = istDate(0).split('-').map(Number);
+    for (let ahead = 1; ahead <= 7; ahead++) {
+        const [yy, mm, dd] = istDate(ahead).split('-').map(Number);
+        if (new Date(Date.UTC(yy, mm - 1, dd)).getUTCDay() === 0) return istDate(ahead);
+    }
+    return istDate(7);
+}
+const TOMORROW = istDate(1);
+const PAST_DATE = istDate(-1);
+const SUNDAY = nextIstSunday();
 
 test.describe('Staff Dashboard - All Scenarios', () => {
 

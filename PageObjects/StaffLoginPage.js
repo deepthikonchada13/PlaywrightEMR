@@ -13,19 +13,19 @@ class StaffLoginPage {
 
     async validLogin() {
         await this.getstartedfreebtn.click();
-        // await this.hospitaladmin.waitFor({ state: 'visible' });
         await this.hospitaladmin.click();
-        // await this.hospitaladmin2.waitFor({ state: 'visible' });
-        // await this.hospitaladmin2.click();
         await this.username.waitFor({ state: 'visible' });
-        await this.username.fill('whitecoats87@gmail.com'); 
+        await this.username.fill('whitecoats87@gmail.com');
         await this.password.waitFor({ state: 'visible' });
         await this.password.fill('Admin@123');
         await this.loginbtn.waitFor({ state: 'visible' });
         await this.loginbtn.click();
-        // if (await this.firstloginbtn.isVisible()) 
-            await this.firstloginbtn.click();
-        
+        // "Yes, Logout & Continue" only appears when another session holds the login (typical on a
+        // developer machine). Fresh CI sessions never show it, so make the click best-effort.
+        try {
+            await this.firstloginbtn.click({ timeout: 5000 });
+        } catch (_) { }
+        await this.page.locator('button.nav-item').first().waitFor({ state: 'visible', timeout: 15000 });
     }
 }
 module.exports = { StaffLoginPage };

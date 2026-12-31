@@ -12,6 +12,7 @@ class StaffDashbaordPage {
         // this.Gender = page.locator('span:has-text("Select...")');
         this.Gender = page.getByRole('combobox').nth(0);
         this.genderoption = page.getByRole('option', { name: 'Female' });
+        // "Enable Notifications" prompt only renders in a visible (headed) browser; keep the locator for headed runs.
         this.enableNotificationsbtn = page.getByRole('button', { name: 'Enable Notifications' });
         this.cancelfromdatepicker = page.getByTitle('Clear from date');
         this.canceltoDatepicker = page.getByTitle('Clear to date');
@@ -48,18 +49,18 @@ class StaffDashbaordPage {
         this.specializationdoctor = page.getByRole('combobox').filter({ hasText: 'All Specializations' });
         this.specializationoption = page.getByRole('option', { name: 'Cardiology Specializzation Testt' });
         this.ddaate = page.locator('button.wc-datepicker-trigger[aria-haspopup="dialog"]');
+        // The appointment Date field is a wc-datepicker trigger that opens a "Choose date" popup
+        // (Month/Year selects + day buttons). Pick the date and let the popup close, otherwise it
+        // overlays the following fields and clicks fail with "element not interactable".
         this.fillDate = async (dateStr) => {
-            const [year, month, day] = dateStr.split('-');
-            const formatted = `${day}-${month}-${year}`;
-            // Click the trigger — wc-datepicker opens the calendar and auto-focuses its text input
-            await this.ddaate.click();
-            await page.waitForTimeout(500);
-            // Type each character with a delay so the component's input event handlers fire
-            // await page.keyboard.press('Control+A');
-            // await page.keyboard.press('Delete');
-            // await page.keyboard.type(formatted, { delay: 80 });
-            // await page.keyboard.press('Enter');
-            await page.waitForTimeout(300);
+            const [year, month, day] = dateStr.split('-').map(Number);
+            const popup = page.getByRole('dialog', { name: 'Choose date' });
+            await this.ddaate.first().click();
+            await popup.waitFor({ state: 'visible' });
+            await popup.getByRole('combobox', { name: 'Year' }).selectOption(String(year));
+            await popup.getByRole('combobox', { name: 'Month' }).selectOption(String(month - 1));
+            await popup.getByRole('button', { name: String(day), exact: true }).click();
+            await popup.waitFor({ state: 'hidden' });
         };
         this.consultiontype = page.getByRole('combobox').filter({ hasText: 'In-Person Visit' });
         this.consultiontypeVideo = page.getByRole('option', { name: 'Video Consultation' });
@@ -166,8 +167,16 @@ class StaffDashbaordPage {
     }
 
 
+    // Best-effort dismissal of the "Enable Notifications" prompt. Headless/CI runs never show it,
+    // so swallow the timeout instead of failing the whole test on the first step.
+    async dismissNotifications() {
+        try {
+            await this.enableNotificationsbtn.click({ timeout: 4000 });
+        } catch (_) { }
+    }
+
     async addPatient(PName, Plname, age, addhar, phnum, email, econtact, eph, syptoms, allergies, medication) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.AddPatient.click();
@@ -199,7 +208,7 @@ class StaffDashbaordPage {
     }
 
     async bookAppointment(searchText, searchOptionText, date, description, doctorName, hospitalName) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.bookappt.click();
         await this.search.fill(searchText);
@@ -219,7 +228,6 @@ class StaffDashbaordPage {
         await this.hospitalname.fill(hospitalName);
         await this.reviewbtn.click();
         await this.proceedbtn.click();
-        await this.page.pause();
         await this.payment.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -229,7 +237,7 @@ class StaffDashbaordPage {
     }
 
     async bookApptNew(searchText, searchOptionText, date) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.bookappt.click();
         await this.search.fill(searchText);
@@ -245,7 +253,7 @@ class StaffDashbaordPage {
     }
 
     async Reschedule() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.Reschedulebtn.click();
         await this.resbtn.first().click();
@@ -258,7 +266,7 @@ class StaffDashbaordPage {
     }
 
     async rescheduleWithoutSlot() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.Reschedulebtn.click();
         await this.resbtn.first().click();
@@ -266,7 +274,7 @@ class StaffDashbaordPage {
         await expect(this.confirmschedule).toBeDisabled();
     }
     async Cancel() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.cancel.click();
         this.page.once('dialog', dialog => {
@@ -277,10 +285,9 @@ class StaffDashbaordPage {
     }
 
     async Followup() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.followup.click();
-        // await this.page.pause();
         // await this.contextmenu.first().click();
         await this.bookaptt.first().click();
         await this.slots.click();
@@ -288,9 +295,8 @@ class StaffDashbaordPage {
     }
 
     async Createinvoice(patientname, date, type, amount) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
-        //await this.page.pause();
         await this.invoicebtn.click();
         await this.patientname.fill(patientname);
         await this.patientnameoption.first().click();
@@ -308,7 +314,7 @@ class StaffDashbaordPage {
 
     }
     async addPatientWithoutFirstName(Plname, age, addhar, phnum, email, econtact, eph, syptoms, allergies, medication) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.AddPatient.click();
@@ -339,7 +345,7 @@ class StaffDashbaordPage {
     }
 
     async addPatientWithInvalidPhone(PName, Plname, age, addhar, phnum, email, econtact, eph, syptoms, allergies, medication) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.AddPatient.click();
@@ -372,7 +378,7 @@ class StaffDashbaordPage {
     }
 
     async addPatientWithInvalidAadhar(PName, Plname, age, addhar, phnum, email, econtact, eph, syptoms, allergies, medication) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.AddPatient.click();
@@ -405,7 +411,7 @@ class StaffDashbaordPage {
     }
 
     async bookAppointmentWithoutDate(searchText, searchOptionText, description, doctorName, hospitalName) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.bookappt.click();
         await this.search.fill(searchText);
@@ -424,7 +430,7 @@ class StaffDashbaordPage {
     }
 
     async bookAppointmentWithoutslots(searchText, searchOptionText, date, description, doctorName, hospitalName) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.bookappt.click();
         await this.search.fill(searchText);
@@ -445,7 +451,7 @@ class StaffDashbaordPage {
     }
 
     async bookAppointmentWithPastDate(searchText, searchOptionText, date, description, doctorName, hospitalName) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.bookappt.click();
         await this.search.fill(searchText);
@@ -514,7 +520,7 @@ class StaffDashbaordPage {
     // ── SearchPatientApptsPage negative scenario helpers ──
 
     async apptSearchEmpty() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('');
@@ -522,7 +528,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchWhitespace() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('   ');
@@ -530,7 +536,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchInvalidData(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -538,7 +544,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchMaxLength() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('a'.repeat(500));
@@ -546,7 +552,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchMinLength() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('a');
@@ -554,7 +560,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchAndRefresh(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -562,7 +568,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchAndNavigateBack(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -571,7 +577,7 @@ class StaffDashbaordPage {
     }
 
     async apptSearchConcurrent(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -582,7 +588,7 @@ class StaffDashbaordPage {
     }
 
     async searchWithEmptyValue() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('');
@@ -590,7 +596,7 @@ class StaffDashbaordPage {
     }
 
     async searchWithWhitespaceOnly() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('   ');
@@ -598,7 +604,7 @@ class StaffDashbaordPage {
     }
 
     async searchWithInvalidData(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -606,7 +612,7 @@ class StaffDashbaordPage {
     }
 
     async searchWithMaxLengthInput() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('a'.repeat(500));
@@ -614,7 +620,7 @@ class StaffDashbaordPage {
     }
 
     async searchWithMinInput() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill('a');
@@ -622,7 +628,7 @@ class StaffDashbaordPage {
     }
 
     async searchAndNavigateBack(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -631,7 +637,7 @@ class StaffDashbaordPage {
     }
 
     async searchAndRefreshPage(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -639,7 +645,7 @@ class StaffDashbaordPage {
     }
 
     async searchConcurrentActions(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.apptMenu.click();
         await this.allappts.click();
         await this.searchtextbox.fill(value);
@@ -650,7 +656,7 @@ class StaffDashbaordPage {
     }
 
     async SearchPatientallpatientsPage(searchText) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill(searchText);
@@ -663,7 +669,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchEmpty() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill('');
@@ -671,7 +677,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchInvalidData(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill(value);
@@ -679,7 +685,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchWhitespace() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill('   ');
@@ -687,7 +693,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchMaxLength() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill('a'.repeat(500));
@@ -695,7 +701,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchMinLength() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill('a');
@@ -703,7 +709,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchAndRefresh(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill(value);
@@ -711,7 +717,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchAndNavigateBack(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill(value);
@@ -720,7 +726,7 @@ class StaffDashbaordPage {
     }
 
     async patientListSearchConcurrent(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.patientSearchBox.fill(value);
@@ -731,7 +737,7 @@ class StaffDashbaordPage {
     }
 
     async SearchPatientinvoicePage(searchText) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.reset.click();
@@ -748,7 +754,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchEmpty() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill('');
@@ -756,7 +762,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchInvalidData(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill(value);
@@ -764,7 +770,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchWhitespace() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill('   ');
@@ -772,7 +778,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchMaxLength() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill('a'.repeat(500));
@@ -780,7 +786,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchMinLength() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill('a');
@@ -788,7 +794,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchAndRefresh(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill(value);
@@ -796,7 +802,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchAndNavigateBack(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill(value);
@@ -805,7 +811,7 @@ class StaffDashbaordPage {
     }
 
     async billingInvoiceSearchConcurrent(value) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.invoiceMenu.click();
         await this.billingInvoicesBtn.click();
         await this.searchtextbox_invoice.fill(value);
@@ -816,7 +822,7 @@ class StaffDashbaordPage {
     }
 
     async editPatient() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.editBtn.click();
@@ -838,7 +844,7 @@ class StaffDashbaordPage {
     }
 
     async EditProfilescreen() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         // await this.agestaff.fill('2008-05-18');
@@ -849,9 +855,8 @@ class StaffDashbaordPage {
     // ── editPatient negative scenario helpers ──
 
     async editPatientWithInvalidAbha(abhaValue) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
-        await this.page.pause();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
         await this.canceltoDatepicker.click();
@@ -863,7 +868,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientWithInvalidAadhar(aadharValue) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -876,7 +881,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientWithInvalidPhone(phoneValue) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -889,7 +894,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientWithEmptyDoctorName() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -901,7 +906,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientWithMaxLengthSymptoms() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -913,7 +918,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientWithMinLengthSymptoms() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -925,7 +930,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientAndRefresh() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -936,7 +941,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientAndNavigateBack() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -947,7 +952,7 @@ class StaffDashbaordPage {
     }
 
     async editPatientConcurrentSave() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.AddNewPatient.click();
         await this.AllPatients.click();
         await this.cancelfromdatepicker.click();
@@ -964,7 +969,7 @@ class StaffDashbaordPage {
     // ── EditProfile negative scenario helpers ──
 
     async editProfileWithInvalidAge(ageValue) {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.agestaff.clear();
@@ -974,7 +979,7 @@ class StaffDashbaordPage {
     }
 
     async editProfileWithEmptyName() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.namestaff.clear();
@@ -983,7 +988,7 @@ class StaffDashbaordPage {
     }
 
     async editProfileWithMaxLengthName() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.namestaff.clear();
@@ -993,7 +998,7 @@ class StaffDashbaordPage {
     }
 
     async editProfileWithMinLengthName() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.namestaff.clear();
@@ -1003,7 +1008,7 @@ class StaffDashbaordPage {
     }
 
     async editProfileAndRefresh() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.namestaff.fill('Test Name');
@@ -1011,7 +1016,7 @@ class StaffDashbaordPage {
     }
 
     async editProfileAndNavigateBack() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.namestaff.fill('Test Name');
@@ -1019,7 +1024,7 @@ class StaffDashbaordPage {
     }
 
     async editProfileConcurrentSave() {
-        await this.enableNotificationsbtn.click();
+        await this.dismissNotifications();
         await this.proffile.click();
         await this.editprofile.click();
         await this.namestaff.fill('Test Name');
