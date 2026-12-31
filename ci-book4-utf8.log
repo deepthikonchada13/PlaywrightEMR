@@ -1,0 +1,70 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\StaffDashboard.spec.js:128:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ BookAppointment | Positive: appointment booked successfully with all valid data @smoke
+[2/1] (retries) tests\StaffDashboard.spec.js:128:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ BookAppointment | Positive: appointment booked successfully with all valid data @smoke (retry #1)
+  1) tests\StaffDashboard.spec.js:128:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ BookAppointment | Positive: appointment booked successfully with all valid data @smoke 
+
+    Error: No department yields an available doctor for the selected date/type. Departments seen: Select Department | Cardiac | Deptfk1i | Deptvib6 | Deptwcp1 | Deptz6ye | Derma | Ortho | <script>alert(1)</script> | Test
+
+       at ..\PageObjects\StaffDashbaordPage.js:273
+
+      271 |             if (deptText && !/^(select|all|choose)/i.test(deptText) && doctorPresent && !noneText) return;
+      272 |         }
+    > 273 |         throw new Error('No department yields an available doctor for the selected date/type. Departments seen: ' + names.join(' | '));
+          |               ^
+      274 |     }
+      275 |
+      276 |     // Picks the doctor from the searchable textbox: prefer Bhaskar, otherwise the first listed option.
+        at StaffDashbaordPage.selectDepartmentWithDoctors (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:273:15)
+        at StaffDashbaordPage.bookAppointment (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:329:9)
+        at C:\Users\DeepthiKonchada\Downloads\AutomationNew\tests\StaffDashboard.spec.js:129:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Retry #1 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error: No department yields an available doctor for the selected date/type. Departments seen: Select Department | Cardiac | Deptfk1i | Deptvib6 | Deptwcp1 | Deptz6ye | Derma | Ortho | <script>alert(1)</script> | Test
+
+       at ..\PageObjects\StaffDashbaordPage.js:273
+
+      271 |             if (deptText && !/^(select|all|choose)/i.test(deptText) && doctorPresent && !noneText) return;
+      272 |         }
+    > 273 |         throw new Error('No department yields an available doctor for the selected date/type. Departments seen: ' + names.join(' | '));
+          |               ^
+      274 |     }
+      275 |
+      276 |     // Picks the doctor from the searchable textbox: prefer Bhaskar, otherwise the first listed option.
+        at StaffDashbaordPage.selectDepartmentWithDoctors (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:273:15)
+        at StaffDashbaordPage.bookAppointment (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:329:9)
+        at C:\Users\DeepthiKonchada\Downloads\AutomationNew\tests\StaffDashboard.spec.js:129:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke-retry1\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\StaffDashboard-Staff-Dashb-19ece-y-with-all-valid-data-smoke-retry1\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+
+  1 failed
+    tests\StaffDashboard.spec.js:128:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ BookAppointment | Positive: appointment booked successfully with all valid data @smoke 

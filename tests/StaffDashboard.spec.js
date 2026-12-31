@@ -125,7 +125,7 @@ test.describe('Staff Dashboard - All Scenarios', () => {
   // ══════════════════════════════════════════════════════════════════════
 
   // Positive
-  test('BookAppointment | Positive: appointment booked successfully with all valid data @smoke', async ({ page }) => {
+  test('BookAppointment | Positive: appointment booked successfully with all valid data @book', async ({ page }) => {
     await new POManagers(page).StaffDashbaordPage().bookAppointment(SEARCH_TEXT, SEARCH_OPTION, TOMORROW, 'Follow up consultation', 'Dr. Referral', 'City Hospital');
   });
 
