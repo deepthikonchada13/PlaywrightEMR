@@ -1,0 +1,78 @@
+﻿
+Running 2 tests using 1 worker
+
+[1/2] tests\StaffDashboard.spec.js:38:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ AddPatient | Positive: patient registered successfully with all valid data @smoke
+[2/2] tests\StaffDashboard.spec.js:190:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ Reschedule | Positive: appointment rescheduled successfully with available slot @smoke
+[3/2] (retries) tests\StaffDashboard.spec.js:190:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ Reschedule | Positive: appointment rescheduled successfully with available slot @smoke (retry #1)
+  1) tests\StaffDashboard.spec.js:190:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ Reschedule | Positive: appointment rescheduled successfully with available slot @smoke 
+
+    TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first() to be visible
+
+
+       at ..\PageObjects\StaffDashbaordPage.js:208
+
+      206 |     async pickTimeSlot() {
+      207 |         const slot = this.page.locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first();
+    > 208 |         await slot.waitFor({ state: 'visible', timeout: 15000 });
+          |                    ^
+      209 |         await slot.click();
+      210 |     }
+      211 |
+        at StaffDashbaordPage.pickTimeSlot (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:208:20)
+        at StaffDashbaordPage.Reschedule (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:288:20)
+        at C:\Users\DeepthiKonchada\Downloads\AutomationNew\tests\StaffDashboard.spec.js:191:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Retry #1 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first() to be visible
+
+
+       at ..\PageObjects\StaffDashbaordPage.js:208
+
+      206 |     async pickTimeSlot() {
+      207 |         const slot = this.page.locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first();
+    > 208 |         await slot.waitFor({ state: 'visible', timeout: 15000 });
+          |                    ^
+      209 |         await slot.click();
+      210 |     }
+      211 |
+        at StaffDashbaordPage.pickTimeSlot (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:208:20)
+        at StaffDashbaordPage.Reschedule (C:\Users\DeepthiKonchada\Downloads\AutomationNew\PageObjects\StaffDashbaordPage.js:288:20)
+        at C:\Users\DeepthiKonchada\Downloads\AutomationNew\tests\StaffDashboard.spec.js:191:5
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke-retry1\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\StaffDashboard-Staff-Dashb-a9fd1-y-with-available-slot-smoke-retry1\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+
+  1 failed
+    tests\StaffDashboard.spec.js:190:3 ΓÇ║ Staff Dashboard - All Scenarios ΓÇ║ Reschedule | Positive: appointment rescheduled successfully with available slot @smoke 
+  1 passed (1.6m)

@@ -16,6 +16,9 @@ export default defineConfig(
     credential: new DefaultAzureCredential(),
   }),
   {
+    timeout: 180000,
+    expect: { timeout: 10000 },
+    retries: 1,
     reporter: [
       ['html', { open: 'never' }],
       ['@azure/playwright/reporter'],

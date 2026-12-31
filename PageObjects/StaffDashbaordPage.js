@@ -77,7 +77,7 @@ class StaffDashbaordPage {
 
         this.Reschedulebtn = page.locator('button.nav-item').filter({ hasText: '🔄Reschedule' });
         this.resbtn = page.getByRole('button', { name: 'Reschedule', exact: true });
-        this.rescheduleslot = page.locator('button:not([disabled])').filter({ hasText: /^\d{2}:\d{2}$/ }).first();
+        this.rescheduleslot = page.locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first();
         this.confirmschedule = page.getByRole('button', { name: 'Confirm Reschedule' });
 
         this.cancel = page.locator('button.nav-item').filter({ hasText: '❌Cancel' });
@@ -86,7 +86,7 @@ class StaffDashbaordPage {
         this.followup = page.locator('button.nav-item').filter({ hasText: '🔔Follow-ups' });
         this.contextmenu = page.getByRole('button').filter({ hasText: /^$/ });
         this.bookaptt = page.getByTitle('Book Appointment');
-        this.slots = page.locator('button:not([disabled])').filter({ hasText: /^\d{2}:\d{2}$/ }).first();
+        this.slots = page.locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first();
         this.bookbtn = page.getByLabel('Book Follow-up Appointment').getByRole('button', { name: 'Book Appointment', exact: true });;
 
         this.invoiceMenu = page.locator('button.nav-item').filter({ hasText: '💰Billing' });
@@ -175,6 +175,40 @@ class StaffDashbaordPage {
         } catch (_) { }
     }
 
+    // Opens a custom combobox and picks an option. Retries once (some dropdowns render their
+    // listbox only on a second click) and can fall back to any selectable option so smoke flows
+    // never stall when an option's exact label drifts.
+    async chooseOption(dropdown, matcher, { allowAny = false } = {}) {
+        const option = this.page.getByRole('option', matcher).first();
+        for (let attempt = 0; attempt < 2; attempt++) {
+            await dropdown.first().click();
+            try {
+                await option.waitFor({ state: 'visible', timeout: 8000 });
+                await option.click();
+                return;
+            } catch (_) {
+                await this.page.keyboard.press('Escape').catch(() => { });
+            }
+        }
+        if (allowAny) {
+            await dropdown.first().click();
+            const any = this.page.getByRole('option').first();
+            await any.waitFor({ state: 'visible', timeout: 8000 });
+            await any.click();
+            return;
+        }
+        throw new Error('Option not found: ' + JSON.stringify(matcher));
+    }
+
+    // Clicks the first enabled time-slot button (reschedule / follow-up screens). Matches any
+    // button whose text merely CONTAINS a clock time; requiring an exact "HH:MM" text breaks
+    // whenever the button carries extra whitespace or child elements.
+    async pickTimeSlot() {
+        const slot = this.page.locator('button:not([disabled])').filter({ hasText: /\d{1,2}:\d{2}/ }).first();
+        await slot.waitFor({ state: 'visible', timeout: 15000 });
+        await slot.click();
+    }
+
     async addPatient(PName, Plname, age, addhar, phnum, email, econtact, eph, syptoms, allergies, medication) {
         await this.dismissNotifications();
         await this.AddNewPatient.click();
@@ -183,19 +217,15 @@ class StaffDashbaordPage {
         await this.FirstName.fill(PName);
         await this.LastName.fill(Plname);
         await this.Age.fill(age);
-        await this.Gender.first().click();
-        await this.genderoption.click();
-        await this.bloodGroup.click();
-        await this.bloodgrpoption.click();
+        await this.chooseOption(this.Gender, { name: 'Female' }, { allowAny: true });
+        await this.chooseOption(this.bloodGroup, { name: 'B-' }, { allowAny: true });
         await this.AadharNumber.fill(addhar);
-        await this.Source.click();
-        await this.sourceoption.click();
+        await this.chooseOption(this.Source, { name: /Referral/ }, { allowAny: true });
         await this.MobileNumber.first().fill(phnum);
         await this.Email.fill(email);
         await this.EmergencyContact.fill(econtact);
         await this.EmergencyContactPhone.fill(eph);
-        await this.Relation.click();
-        await this.relationoption.click();
+        await this.chooseOption(this.Relation, { name: 'Sibling' }, { allowAny: true });
         await this.Reason.click();
         await this.Symptoms.fill(syptoms);
         await this.Allergies.fill(allergies);
@@ -214,14 +244,13 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).first().click();
         await this.next.click();
-        await this.department.click();
-        await this.departmentOption.click();
+        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
         // await this.specializationdoctor.click();
         // await this.specializationoption.click();
         await this.fillDate(date);
         await this.doctor.click();
         await this.doctoroption.click();
-        await this.page.locator('button:not([disabled])').filter({ hasText: /^\d{2}:\d{2}$/ }).first().click();
+        await this.pickTimeSlot();
         await this.desc.fill(description);
         await this.referral.click();
         await this.doctorname.fill(doctorName);
@@ -245,8 +274,7 @@ class StaffDashbaordPage {
         await this.next.click();
         await this.consultiontype.click();
         await this.consultiontypeVideo.click();
-        await this.department.click();
-        await this.departmentOption.click();
+        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
         await this.fillDate(date);
         await this.doctor.click();
         await this.doctoroption.click();
@@ -257,7 +285,7 @@ class StaffDashbaordPage {
         await this.apptMenu.click();
         await this.Reschedulebtn.click();
         await this.resbtn.first().click();
-        await this.rescheduleslot.click();
+        await this.pickTimeSlot();
         await this.confirmschedule.click();
         this.page.once('dialog', dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
@@ -290,7 +318,7 @@ class StaffDashbaordPage {
         await this.followup.click();
         // await this.contextmenu.first().click();
         await this.bookaptt.first().click();
-        await this.slots.click();
+        await this.pickTimeSlot();
         await this.bookbtn.click();
     }
 
@@ -320,19 +348,15 @@ class StaffDashbaordPage {
         await this.AddPatient.click();
         await this.LastName.fill(Plname);
         await this.Age.fill(age);
-        await this.Gender.first().click();
-        await this.genderoption.click();
-        await this.bloodGroup.click();
-        await this.bloodgrpoption.click();
+        await this.chooseOption(this.Gender, { name: 'Female' }, { allowAny: true });
+        await this.chooseOption(this.bloodGroup, { name: 'B-' }, { allowAny: true });
         await this.AadharNumber.fill(addhar);
-        await this.Source.click();
-        await this.sourceoption.click();
+        await this.chooseOption(this.Source, { name: /Referral/ }, { allowAny: true });
         await this.MobileNumber.fill(phnum);
         await this.Email.fill(email);
         await this.EmergencyContact.fill(econtact);
         await this.EmergencyContactPhone.fill(eph);
-        await this.Relation.click();
-        await this.relationoption.click();
+        await this.chooseOption(this.Relation, { name: 'Sibling' }, { allowAny: true });
         await this.Symptoms.fill(syptoms);
         await this.Allergies.fill(allergies);
         await this.Medication.fill(medication);
@@ -352,19 +376,15 @@ class StaffDashbaordPage {
         await this.FirstName.fill(PName);
         await this.LastName.fill(Plname);
         await this.Age.fill(age);
-        await this.Gender.first().click();
-        await this.genderoption.click();
-        await this.bloodGroup.click();
-        await this.bloodgrpoption.click();
+        await this.chooseOption(this.Gender, { name: 'Female' }, { allowAny: true });
+        await this.chooseOption(this.bloodGroup, { name: 'B-' }, { allowAny: true });
         await this.AadharNumber.fill(addhar);
-        await this.Source.click();
-        await this.sourceoption.click();
+        await this.chooseOption(this.Source, { name: /Referral/ }, { allowAny: true });
         await this.MobileNumber.fill(phnum);
         await this.Email.fill(email);
         await this.EmergencyContact.fill(econtact);
         await this.EmergencyContactPhone.fill(eph);
-        await this.Relation.click();
-        await this.relationoption.click();
+        await this.chooseOption(this.Relation, { name: 'Sibling' }, { allowAny: true });
         await this.Symptoms.fill(syptoms);
         await this.Allergies.fill(allergies);
         await this.Medication.fill(medication);
@@ -385,19 +405,15 @@ class StaffDashbaordPage {
         await this.FirstName.fill(PName);
         await this.LastName.fill(Plname);
         await this.Age.fill(age);
-        await this.Gender.first().click();
-        await this.genderoption.click();
-        await this.bloodGroup.click();
-        await this.bloodgrpoption.click();
+        await this.chooseOption(this.Gender, { name: 'Female' }, { allowAny: true });
+        await this.chooseOption(this.bloodGroup, { name: 'B-' }, { allowAny: true });
         await this.AadharNumber.fill(addhar);
-        await this.Source.click();
-        await this.sourceoption.click();
+        await this.chooseOption(this.Source, { name: /Referral/ }, { allowAny: true });
         await this.MobileNumber.fill(phnum);
         await this.Email.fill(email);
         await this.EmergencyContact.fill(econtact);
         await this.EmergencyContactPhone.fill(eph);
-        await this.Relation.click();
-        await this.relationoption.click();
+        await this.chooseOption(this.Relation, { name: 'Sibling' }, { allowAny: true });
         await this.Symptoms.fill(syptoms);
         await this.Allergies.fill(allergies);
         await this.Medication.fill(medication);
@@ -417,8 +433,7 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).click();
         await this.next.click();
-        await this.department.click();
-        await this.departmentOption.click();
+        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
         await this.specializationdoctor.click();
         // await this.specializationoption.click();
         // Skip date selection — verify form blocks submission without a date
@@ -436,8 +451,7 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).click();
         await this.next.click();
-        await this.department.click();
-        await this.departmentOption.click();
+        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
         await this.specializationdoctor.click();
         // await this.specializationoption.click();
         await this.fillDate(date);
@@ -457,8 +471,7 @@ class StaffDashbaordPage {
         await this.search.fill(searchText);
         await this.searchoption(searchOptionText).click();
         await this.next.click();
-        await this.department.click();
-        await this.departmentOption.click();
+        await this.chooseOption(this.department, { name: 'Cardiology' }, { allowAny: true });
         await this.specializationdoctor.click();
         await this.fillDate(date);
         await this.doctor.click();

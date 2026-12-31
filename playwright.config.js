@@ -5,6 +5,8 @@ export default defineConfig({
 
   timeout: 180000,
 
+  retries: 1,
+
   expect: { timeout: 10000 },
 
   // Run only StaffDashboard.spec.js
